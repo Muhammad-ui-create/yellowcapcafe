@@ -8,8 +8,8 @@
 <link rel="icon" type="image/svg+xml" href="art/svg/icon-cap.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Work+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v3.css?v=1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yellow Cap Cafe">
 <meta property="og:title" content="Yellow Cap Cafe — good coffee, good days">
@@ -23,241 +23,97 @@
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-
-  <p class="strip">Opening soon at 6466 N Sheridan Rd, Rogers Park · <a href="#notify">Be first to know →</a></p>
+  <p class="strip"><a href="visit.html">Opening soon in Rogers Park, Chicago <span aria-hidden="true">→</span></a></p>
 
   <header class="header">
     <div class="wrap header__inner">
       <a class="header__logo" href="./"><img src="art/logo.png" alt="Yellow Cap Cafe" width="1400" height="902"></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav" aria-label="Main">
-        <a href="menu.html">Menu</a>
-        <a href="our-story.html">Our Story</a>
-        <a href="visit.html">Visit</a>
-        <a href="shop.html">Shop</a>
-        <a href="franchise.html">Franchise</a>
-        <a class="btn btn--ink" href="#notify">Get notified</a>
+        <a href="./" aria-current="page">home</a>
+        <a href="menu.html">menu</a>
+        <a href="visit.html">visit</a>
+        <a href="shop.html">shop</a>
+        <a href="our-story.html">our story</a>
+        <a href="franchise.html">franchise</a>
+        <a class="btn btn--ink nav__cta" href="#notify">Get notified</a>
       </nav>
     </div>
   </header>
 
+  <!-- Ticker: two identical runs slid by exactly one run's width, so it never jumps. -->
+  <div class="ticker">
+    <p class="visually-hidden">Opening soon at 6466 N Sheridan Rd, Chicago. Good coffee, good days.</p>
+    <div class="ticker__track" aria-hidden="true"><div class="ticker__run"><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""></div><div class="ticker__run"><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""></div></div>
+  </div>
+
   <main>
-    <!-- Hero: Colectivo's big opening panel, in Cap Yellow with the cap-tipping character. -->
     <section class="hero">
-      <div class="hero__scatter" aria-hidden="true">
-        <img src="art/svg/icon-sparkle.svg" alt="" style="left:4%; top:12%; width:40px">
-        <img src="art/svg/icon-star.svg" alt="" style="right:6%; top:10%; width:48px">
-        <img src="art/svg/icon-lightning.svg" alt="" style="left:44%; top:8%; width:30px">
-        <img src="art/svg/icon-heart.svg" alt="" style="right:40%; bottom:16%; width:34px">
-        <img src="art/svg/icon-cloud.svg" alt="" style="left:6%; bottom:18%; width:84px">
-      </div>
       <div class="wrap hero__inner">
-        <div>
-          <span class="hero__tag caps">Rogers Park · Chicago</span>
-          <h1 class="hero__title">good coffee,<br>good days</h1>
-          <p class="hero__lede">A small neighbourhood coffee shop opening soon on Sheridan Road. The cap is always tipped your way.</p>
-          <div class="hero__ctas">
-            <a class="btn btn--ink" href="#notify">Get notified when we open</a>
-            <a class="btn btn--ghost" href="#visit">Find us</a>
-          </div>
+        <div class="arch arch--yellow"><img src="art/svg/character-tipping-cap.svg" alt="The Yellow Cap character tipping his cap" width="1772" height="4002"></div>
+        <div class="hero__copy">
+          <p class="eyebrow">Welcome to</p>
+          <h1 class="hero__title">Yellow Cap <span>Cafe</span></h1>
+          <p class="hero__lede">A small neighbourhood coffee shop, opening soon on Sheridan Road.</p>
+          <a class="btn btn--ink" href="#notify">Get notified</a>
         </div>
-        <div class="hero__figure">
-          <div class="hero__badge" aria-hidden="true">
-            <svg viewBox="0 0 200 200"><defs><path id="badge-ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="98" fill="#1D191A"/><circle cx="100" cy="100" r="48" fill="#FAF4E6"/><text font-family="Work Sans, sans-serif" font-weight="800" font-size="18" fill="#F7BD11" letter-spacing="2"><textPath href="#badge-ring" textLength="462" lengthAdjust="spacing">OPENING SOON · ROGERS PARK · CHICAGO ·</textPath></text></svg>
-            <img src="art/svg/icon-cap.svg" alt="">
-          </div>
-          <img src="art/svg/character-tipping-cap.svg" alt="The Yellow Cap character tipping his cap and winking" width="260" height="650">
-        </div>
+        <div class="arch arch--soft"><img src="art/svg/character-sitting-with-cup.svg" alt="" width="908" height="1431"></div>
       </div>
-      <svg class="wave wave--hero" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 180 0 360 56 540 28 S 900 0 1080 26 S 1320 52 1440 22 V56 H0Z" fill="#FAF0DC"/><path d="M0 30 C 180 0 360 56 540 28 S 900 0 1080 26 S 1320 52 1440 22" fill="none" stroke="#1D191A" stroke-width="3"/></svg>
     </section>
 
-    <!-- Card row: Colectivo's coloured promo cards, one per section of the site. -->
-    <section class="section">
+    <section class="rail" aria-labelledby="rail-in">
       <div class="wrap">
-        <div class="cards">
-          <article class="card card--yellow" data-reveal>
-            <p class="card__tag caps">Coming soon</p>
-            <h2 class="card__title display">The Menu</h2>
-            <div class="card__plate"><img src="art/svg/character-standing-with-cup.svg" alt="" width="120" height="220"></div>
-            <p class="card__text">A short menu, done properly. The full menu and prices go up before we open.</p>
-            <a class="btn btn--ink" href="menu.html">Peek at the menu</a>
-          </article>
-          <article class="card card--ink" data-reveal>
-            <p class="card__tag caps">Who we are</p>
-            <h2 class="card__title display">Our Story</h2>
-            <div class="card__plate"><img src="art/svg/character-walking-with-cup.svg" alt="" width="120" height="210"></div>
-            <p class="card__text">A small, independent cafe, and the idea behind the yellow cap.</p>
-            <a class="btn" href="our-story.html">Read the story</a>
-          </article>
-          <article class="card card--yellow" data-reveal>
-            <p class="card__tag caps">Rogers Park</p>
-            <h2 class="card__title display">Visit Us</h2>
-            <div class="card__plate"><img src="art/svg/character-sitting-with-cup.svg" alt="" width="120" height="190"></div>
-            <p class="card__text">6466 N Sheridan Rd, Chicago. Opening hours to be confirmed.</p>
-            <a class="btn btn--ink" href="visit.html">Find us</a>
-          </article>
-          <article class="card card--ink" data-reveal>
-            <p class="card__tag caps">In the works</p>
-            <h2 class="card__title display">The Shop</h2>
-            <div class="card__plate"><img src="art/svg/character-skateboarding.svg" alt="" width="140" height="190"></div>
-            <p class="card__text">Cups, caps, totes and beans. Nothing is for sale just yet.</p>
-            <a class="btn" href="shop.html">Take a look</a>
-          </article>
-        </div>
+        <h2 class="rail__title" id="rail-in" data-reveal>Come on in</h2>
+        <ul class="rail__track rail__track--peek" tabindex="0" aria-labelledby="rail-in">
+          <li class="item"><a href="menu.html"><span class="item__art"><img src="art/svg/character-standing-with-cup.svg" alt=""><span class="pill">Coming soon</span></span><span class="item__name">The menu</span><span class="item__text">Short, and done properly</span></a></li>
+          <li class="item"><a href="our-story.html"><span class="item__art item__art--yellow"><img src="art/svg/character-tipping-cap.svg" alt=""></span><span class="item__name">Our story</span><span class="item__text">The idea behind the yellow cap</span></a></li>
+          <li class="item"><a href="visit.html"><span class="item__art"><img src="art/svg/character-sitting-with-cup.svg" alt=""></span><span class="item__name">Visit us</span><span class="item__text">6466 N Sheridan Rd</span></a></li>
+          <li class="item"><a href="#notify"><span class="item__art item__art--yellow"><img src="art/svg/character-cheering-with-cup.svg" alt=""><span class="pill">Date to be announced</span></span><span class="item__name">Opening day</span><span class="item__text">Sign up and hear first</span></a></li>
+          <li class="item"><a href="franchise.html"><span class="item__art"><img src="art/svg/character-skateboarding.svg" alt=""><span class="pill">Coming soon</span></span><span class="item__name">Franchise</span><span class="item__text">Open your own Yellow Cap</span></a></li>
+        </ul>
+        <div class="rail__nav"><button type="button" data-dir="-1" aria-label="Previous">‹</button><span class="rail__count" aria-hidden="true">1/2</span><button type="button" data-dir="1" aria-label="Next">›</button></div>
       </div>
     </section>
 
-    <!-- Story feature: Colectivo's "Cody's favorites" spot, with our character instead of a portrait. -->
-    <section class="story section">
-      <svg class="edge edge--top" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V18 C1260 44 1080 4 900 20 S540 40 360 16 S120 2 0 22 Z" fill="#FAF0DC"/><path d="M1440 18 C1260 44 1080 4 900 20 S540 40 360 16 S120 2 0 22" fill="none" stroke="#1D191A" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
-      <div class="wrap story__inner">
-        <div class="story__badge" data-reveal>
-          <img src="art/svg/character-tipping-cap.svg" alt="" width="200" height="500">
-          <span class="story__flag">hi there!</span>
-        </div>
-        <div data-reveal>
-          <p class="story__eyebrow caps">The friendly corner</p>
-          <h2 class="story__title display">A cafe on <span class="script">Sheridan Road</span></h2>
-          <p class="story__text">Yellow Cap Cafe is a small neighbourhood coffee shop in Rogers Park. The idea is a simple one: a short menu done properly, a room you are welcome to sit in for as long as you like, and staff who get to know the regulars.</p>
-          <p class="story__text">The yellow cap is meant to read as a tip of the hat on the way past: come in, sit down, take your time.</p>
-          <p class="story__sign">coffee for the everyday</p>
+    <section class="rail" aria-labelledby="rail-soon">
+      <div class="wrap">
+        <h2 class="rail__title" id="rail-soon" data-reveal>In the works</h2>
+        <ul class="rail__track" tabindex="0" aria-labelledby="rail-soon">
+          <li class="item"><a href="menu.html"><span class="item__art item__art--icon"><img src="art/svg/icon-coffee-cup.svg" alt=""><span class="pill">Coming soon</span></span><span class="item__name">Coffee</span><span class="item__text">Menu goes up before we open</span></a></li>
+          <li class="item"><a href="shop.html"><span class="item__art item__art--icon"><img src="art/svg/icon-cap.svg" alt=""><span class="pill">Coming soon</span></span><span class="item__name">Merch</span><span class="item__text">Caps, cups and totes</span></a></li>
+          <li class="item"><a href="#notify"><span class="item__art item__art--icon"><img src="art/svg/icon-crown.svg" alt=""><span class="pill">Coming soon</span></span><span class="item__name">Rewards</span><span class="item__text">For the regulars</span></a></li>
+          <li class="item"><a href="visit.html"><span class="item__art item__art--icon"><img src="art/svg/icon-peace.svg" alt=""><span class="pill">Coming soon</span></span><span class="item__name">Opening hours</span><span class="item__text">To be confirmed</span></a></li>
+        </ul>
+        <div class="rail__nav"><button type="button" data-dir="-1" aria-label="Previous">‹</button><span class="rail__count" aria-hidden="true">1/2</span><button type="button" data-dir="1" aria-label="Next">›</button></div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="split" data-reveal>
+        <div class="split__art"><img src="art/svg/bench.svg" alt="Two Yellow Cap characters sharing coffee on a bench" width="1254" height="1254" loading="lazy"></div>
+        <div class="split__copy">
+          <p class="eyebrow">Our story</p>
+          <h2 class="split__title">A friendly corner on <span class="script">Sheridan Road</span></h2>
+          <p>Yellow Cap Cafe is a small neighbourhood coffee shop in Rogers Park: a short menu done properly, and a room you are welcome to sit in for as long as you like.</p>
           <a class="btn btn--ink" href="our-story.html">Our story</a>
         </div>
       </div>
-      <svg class="edge edge--bottom" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C180 44 360 4 540 20 S900 40 1080 16 S1320 2 1440 22 V40 H0 Z" fill="#FAF0DC"/><path d="M0 18 C180 44 360 4 540 20 S900 40 1080 16 S1320 2 1440 22" fill="none" stroke="#1D191A" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
     </section>
 
-    <!-- Values: same rhythm as Colectivo's product cards, describing intentions, not claims. -->
-    <section class="section">
-      <div class="wrap">
-        <div class="section__head" data-reveal>
-          <p class="section__eyebrow caps">What we're going for</p>
-          <h2 class="section__title display">Small things, <span class="script">done properly</span></h2>
-        </div>
-        <div class="values">
-          <article class="value" data-reveal>
-            <div class="value__art"><img src="art/svg/icon-coffee-cup.svg" alt="" width="120" height="137"></div>
-            <div class="value__body">
-              <h3 class="value__title display">A short menu</h3>
-              <p class="value__text">A handful of things done properly, rather than a long list done roughly.</p>
-            </div>
-            <p class="value__foot caps">Simple · Good · Every day</p>
-          </article>
-          <article class="value" data-reveal>
-            <div class="value__art"><img src="art/svg/icon-smiley.svg" alt="" width="130" height="130"></div>
-            <div class="value__body">
-              <h3 class="value__title display">Familiar faces</h3>
-              <p class="value__text">The same people behind the counter, so your order gets learned.</p>
-            </div>
-            <p class="value__foot caps">Hello · Again · Regulars</p>
-          </article>
-          <article class="value" data-reveal>
-            <div class="value__art"><img src="art/svg/icon-heart.svg" alt="" width="130" height="127"></div>
-            <div class="value__body">
-              <h3 class="value__title display">A room to sit in</h3>
-              <p class="value__text">Stay for one at the counter or settle in for the morning. Both are fine.</p>
-            </div>
-            <p class="value__foot caps">Stay · Sit · No rush</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Location: Colectivo's "Creating community" panel, for our one corner of Chicago. -->
-    <section class="section" id="visit" style="padding-top:0">
-      <div class="wrap">
-        <div class="place" data-reveal>
-          <div class="place__inner">
-            <div class="place__copy">
-              <p class="section__eyebrow caps">Find us</p>
-              <h2 class="place__title display">Your corner of <span class="script">Rogers Park</span></h2>
-              <p class="place__text">One room on Sheridan Road, a counter and a few good seats. Walk in when we open, no booking needed.</p>
-              <ul class="place__facts">
-                <li><img src="art/svg/icon-cap.svg" alt="" width="40" height="27"><div><strong>Address</strong>6466 N Sheridan Rd<br>Chicago, IL 60626</div></li>
-                <li><img src="art/svg/icon-lightning.svg" alt="" width="24" height="40" style="width:24px; margin-left:8px"><div><strong>Hours</strong>To be confirmed before opening</div></li>
-              </ul>
-              <a class="btn btn--ink" href="https://www.google.com/maps/search/?api=1&amp;query=6466+N+Sheridan+Rd+Chicago+IL+60626" target="_blank" rel="noopener">Get directions</a>
-            </div>
-            <div class="place__art">
-              <span class="place__pin">we are here!</span>
-              <img class="bench" src="art/svg/bench.svg" alt="Two Yellow Cap characters sharing coffee on a bench" width="440" height="440" loading="lazy">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- What's coming: Colectivo's "What's new" strip, honest about what's still in the works. -->
-    <section class="section" style="padding-top:0">
-      <div class="wrap">
-        <div class="banner" data-reveal>
-          <img src="art/svg/icon-lightning.svg" alt="" width="40" height="67">
-          <h2 class="display">What's coming to Yellow Cap?</h2>
-          <img src="art/svg/icon-lightning.svg" alt="" width="40" height="67">
-        </div>
-        <div class="coming">
-          <article class="tile" data-reveal>
-            <span class="tile__icon"><img src="art/svg/icon-sparkle.svg" alt="" width="38" height="50"></span>
-            <div>
-              <h3 class="tile__title display">Opening day</h3>
-              <p class="tile__text">Date to be announced. Sign up below and you'll hear first.</p>
-              <a href="#notify">Notify me →</a>
-            </div>
-          </article>
-          <article class="tile" data-reveal>
-            <span class="tile__icon"><img src="art/svg/icon-crown.svg" alt="" width="38" height="29"></span>
-            <div>
-              <h3 class="tile__title display">Rewards</h3>
-              <p class="tile__text">A rewards programme for regulars is in the works.</p>
-              <a href="#notify">Keep me posted →</a>
-            </div>
-          </article>
-          <article class="tile" data-reveal>
-            <span class="tile__icon"><img src="art/svg/icon-cap.svg" alt="" width="38" height="25"></span>
-            <div>
-              <h3 class="tile__title display">Merch</h3>
-              <p class="tile__text">Caps, cups and totes with the stick-figure crew.</p>
-              <a href="shop.html">See the shop →</a>
-            </div>
-          </article>
-          <article class="tile" data-reveal>
-            <span class="tile__icon"><img src="art/svg/icon-star.svg" alt="" width="38" height="37"></span>
-            <div>
-              <h3 class="tile__title display">Franchising</h3>
-              <p class="tile__text">Thinking of opening a Yellow Cap? Details coming soon.</p>
-              <a href="franchise.html">Learn more →</a>
-            </div>
-          </article>
-        </div>
-      </div>
+    <section class="tap wrap" data-reveal>
+      <img class="tap__icon" src="art/svg/icon-cap.svg" alt="">
+      <p class="eyebrow">Find us</p>
+      <h2 class="tap__title">See you on Sheridan Road.</h2>
+      <p>6466 N Sheridan Rd, Chicago, IL 60626. Walk in when we open, no booking needed.</p>
+      <a class="btn btn--ink" href="https://www.google.com/maps/search/?api=1&amp;query=6466+N+Sheridan+Rd+Chicago+IL+60626" target="_blank" rel="noopener">Get directions</a>
     </section>
   </main>
 
   <footer class="footer">
-    <svg class="edge edge--top" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V18 C1260 44 1080 4 900 20 S540 40 360 16 S120 2 0 22 Z" fill="#FAF0DC"/></svg>
-    <div class="wrap footer__top">
-      <div class="footer__links">
-        <div>
-          <h3 class="caps">The cafe</h3>
-          <ul>
-            <li><a href="menu.html">Menu</a></li>
-            <li><a href="our-story.html">Our Story</a></li>
-            <li><a href="visit.html">Visit</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="caps">More</h3>
-          <ul>
-            <li><a href="shop.html">Shop</a></li>
-            <li><a href="franchise.html">Franchise</a></li>
-          </ul>
-        </div>
-        <p class="footer__address">6466 N Sheridan Rd, Chicago, IL 60626</p>
-      </div>
-      <div id="notify">
-        <h2 class="notify__title">be first to know when we open</h2>
-        <p class="notify__text">Opening day, the first menu and anything worth hearing about. No spam.</p>
+    <div class="footer__ink">
+      <div class="wrap notify" id="notify">
+        <h2 class="notify__title">Be first to know when we open</h2>
+        <p>Opening day, the first menu and anything worth hearing about. No spam.</p>
         <form class="notify__form" id="notify-form" action="notify.php" method="post">
           <label class="visually-hidden" for="notify-email">Email address</label>
           <input id="notify-email" type="email" name="email" placeholder="Your email address" autocomplete="email" maxlength="254" required>
@@ -270,55 +126,13 @@
         </form>
         <p class="notify__note" id="notify-note" role="status"></p>
       </div>
-    </div>
-
-    <div class="crew">
-      <div class="crew__stage" aria-hidden="true">
-        <div class="crew__track">
-          <div class="crew__line">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-coffee-cup.svg" alt="">
-            <img src="art/svg/character-cheering-with-cup.svg" alt="">
-            <img src="art/svg/character-skateboarding.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-heart.svg" alt="">
-            <img src="art/svg/character-standing-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-star.svg" alt="">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-coffee-cup.svg" alt="">
-            <img src="art/svg/character-cheering-with-cup.svg" alt="">
-            <img src="art/svg/character-skateboarding.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-heart.svg" alt="">
-            <img src="art/svg/character-standing-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-star.svg" alt="">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-          </div>
-          <div class="crew__line">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-coffee-cup.svg" alt="">
-            <img src="art/svg/character-cheering-with-cup.svg" alt="">
-            <img src="art/svg/character-skateboarding.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-heart.svg" alt="">
-            <img src="art/svg/character-standing-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-star.svg" alt="">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-coffee-cup.svg" alt="">
-            <img src="art/svg/character-cheering-with-cup.svg" alt="">
-            <img src="art/svg/character-skateboarding.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-heart.svg" alt="">
-            <img src="art/svg/character-standing-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-star.svg" alt="">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-          </div>
-        </div>
+      <div class="wrap footer__cols">
+        <a class="footer__mark" href="./" aria-label="Yellow Cap Cafe home"><img src="art/svg/icon-cap.svg" alt="" width="1081" height="722"></a>
+        <div><h3>Cafe</h3><ul><li><a href="./">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="visit.html">Visit</a></li></ul></div>
+        <div><h3>More</h3><ul><li><a href="shop.html">Shop</a></li><li><a href="our-story.html">Our story</a></li><li><a href="franchise.html">Franchise</a></li></ul></div>
+        <div><h3>Find us</h3><p>6466 N Sheridan Rd<br>Chicago, IL 60626</p></div>
       </div>
-      <div class="wrap">
-        <div class="crew__base">
-          <span>© 2026 Yellow Cap Cafe</span>
-          <span class="script">good coffee, good days</span>
-        </div>
-      </div>
+      <div class="footer__legal wrap"><span>© 2026 Yellow Cap Cafe</span><span class="script">good coffee, good days</span></div>
     </div>
   </footer>
 
@@ -362,6 +176,31 @@
     } catch {
       document.querySelectorAll('[data-reveal]').forEach(b => b.classList.add('is-in'));
     }
+
+    // Rails: arrows move one screenful, the counter follows the scroll position.
+    document.querySelectorAll('.rail').forEach(rail => {
+      const track = rail.querySelector('.rail__track');
+      const count = rail.querySelector('.rail__count');
+      const controls = rail.querySelector('.rail__nav');
+      if (!controls) return;
+      const [prev, next] = controls.querySelectorAll('button');
+      const update = () => {
+        const room = track.scrollWidth - track.clientWidth;
+        const pages = Math.max(1, Math.ceil(track.scrollWidth / track.clientWidth - 0.05));
+        controls.hidden = room < 8;
+        count.textContent = (room < 8 ? 1 : 1 + Math.round(track.scrollLeft / room * (pages - 1))) + '/' + pages;
+        prev.disabled = track.scrollLeft < 4;
+        next.disabled = track.scrollLeft > room - 4;
+      };
+      controls.addEventListener('click', e => {
+        const b = e.target.closest('button');
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (b) track.scrollBy({ left: b.dataset.dir * track.clientWidth * 0.9, behavior: calm ? 'auto' : 'smooth' });
+      });
+      track.addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update);
+      update();
+    });
 
     // Result message for the no-JavaScript path.
     const notified = new URLSearchParams(location.search).get('notified');

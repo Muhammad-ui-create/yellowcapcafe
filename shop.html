@@ -8,8 +8,8 @@
 <link rel="icon" type="image/svg+xml" href="art/svg/icon-cap.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Work+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v3.css?v=1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yellow Cap Cafe">
 <meta property="og:title" content="Shop — Yellow Cap Cafe">
@@ -23,75 +23,72 @@
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-
-  <p class="strip">Opening soon at 6466 N Sheridan Rd, Rogers Park · <a href="#notify">Be first to know →</a></p>
+  <p class="strip"><a href="visit.html">Opening soon in Rogers Park, Chicago <span aria-hidden="true">→</span></a></p>
 
   <header class="header">
     <div class="wrap header__inner">
       <a class="header__logo" href="./"><img src="art/logo.png" alt="Yellow Cap Cafe" width="1400" height="902"></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav" aria-label="Main">
-        <a href="menu.html">Menu</a>
-        <a href="our-story.html">Our Story</a>
-        <a href="visit.html">Visit</a>
-        <a href="shop.html" aria-current="page">Shop</a>
-        <a href="franchise.html">Franchise</a>
-        <a class="btn btn--ink" href="#notify">Get notified</a>
+        <a href="./">home</a>
+        <a href="menu.html">menu</a>
+        <a href="visit.html">visit</a>
+        <a href="shop.html" aria-current="page">shop</a>
+        <a href="our-story.html">our story</a>
+        <a href="franchise.html">franchise</a>
+        <a class="btn btn--ink nav__cta" href="#notify">Get notified</a>
       </nav>
     </div>
   </header>
 
+  <!-- Ticker: two identical runs slid by exactly one run's width, so it never jumps. -->
+  <div class="ticker">
+    <p class="visually-hidden">Opening soon at 6466 N Sheridan Rd, Chicago. Good coffee, good days.</p>
+    <div class="ticker__track" aria-hidden="true"><div class="ticker__run"><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""></div><div class="ticker__run"><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""><span>Opening soon</span><img src="art/svg/icon-sparkle.svg" alt=""><span>6466 N Sheridan Rd, Chicago</span><img src="art/svg/icon-sparkle.svg" alt=""><span>good coffee, good days</span><img src="art/svg/icon-sparkle.svg" alt=""></div></div>
+  </div>
+
   <main>
-    <section class="page-hero">
-      <div class="wrap page-hero__inner">
-        <div>
-          <span class="page-hero__eyebrow caps">Shop</span>
-          <h1 class="page-hero__title display">The shop<span class="script">is in the works</span></h1>
-          <p class="page-hero__lede">Cups, caps, totes and beans with the stick-figure crew.</p>
+    <section class="phero">
+      <div class="wrap phero__inner">
+        <div class="phero__copy">
+          <p class="eyebrow">Yellow Cap Cafe</p>
+          <h1 class="phero__title">The shop is in the works</h1>
+          <p class="phero__lede">Cups, caps, totes and beans with the stick&#8209;figure crew.</p>
         </div>
-        <img class="page-hero__figure" src="art/svg/character-skateboarding.svg" alt="">
+        <div class="arch arch--yellow arch--page"><img src="art/svg/character-skateboarding.svg" alt=""></div>
       </div>
-      <svg class="wave wave--hero" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 180 0 360 56 540 28 S 900 0 1080 26 S 1320 52 1440 22 V56 H0Z" fill="#FAF0DC"/><path d="M0 30 C 180 0 360 56 540 28 S 900 0 1080 26 S 1320 52 1440 22" fill="none" stroke="#1D191A" stroke-width="3"/></svg>
     </section>
-    <section class="section">
+    <section class="wrap">
+      <div class="split split--first" data-reveal>
+        <div class="split__art split__art--figure"><img src="art/svg/icon-cap.svg" alt=""></div>
+        <div class="split__copy">
+          <span class="pill">Coming soon</span>
+          <h2 class="split__title">Nothing for sale <span class="script">just yet</span></h2>
+          <p>We are putting the first pieces together. When the shop opens, the people on our list hear about it first.</p>
+          <a class="btn btn--ink" href="#notify">Get notified</a>
+        </div>
+      </div>
+    </section>
+    <section class="rail" aria-labelledby="rail-more">
       <div class="wrap">
-        <div class="panel" data-reveal>
-          <div class="panel__plate"><img src="art/svg/icon-cap.svg" alt=""></div>
-          <div>
-            <p class="panel__tag caps">In the works</p>
-            <h2 class="panel__title display">Nothing for sale just yet</h2>
-            <p class="panel__text">We are putting the first pieces together. When the shop opens, the people on our list hear about it first.</p>
-            <div class="panel__ctas"><a class="btn btn--ink" href="#notify">Get notified when we open</a><a class="btn btn--ghost" href="./">Back to home</a></div>
-          </div>
-        </div>
+        <h2 class="rail__title" id="rail-more" data-reveal>While you wait</h2>
+        <ul class="rail__track" tabindex="0" aria-labelledby="rail-more">
+          <li class="item"><a href="menu.html"><span class="item__art"><img src="art/svg/character-standing-with-cup.svg" alt=""><span class="pill">Coming soon</span></span><span class="item__name">The menu</span><span class="item__text">Short, and done properly</span></a></li>
+          <li class="item"><a href="our-story.html"><span class="item__art item__art--yellow"><img src="art/svg/character-tipping-cap.svg" alt=""></span><span class="item__name">Our story</span><span class="item__text">The idea behind the yellow cap</span></a></li>
+          <li class="item"><a href="visit.html"><span class="item__art"><img src="art/svg/character-sitting-with-cup.svg" alt=""></span><span class="item__name">Visit us</span><span class="item__text">6466 N Sheridan Rd</span></a></li>
+          <li class="item"><a href="#notify"><span class="item__art item__art--yellow"><img src="art/svg/character-cheering-with-cup.svg" alt=""><span class="pill">Date to be announced</span></span><span class="item__name">Opening day</span><span class="item__text">Sign up and hear first</span></a></li>
+        </ul>
+        <div class="rail__nav"><button type="button" data-dir="-1" aria-label="Previous">‹</button><span class="rail__count" aria-hidden="true">1/1</span><button type="button" data-dir="1" aria-label="Next">›</button></div>
       </div>
     </section>
+    <div class="page-end"></div>
   </main>
 
   <footer class="footer">
-    <svg class="edge edge--top" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V18 C1260 44 1080 4 900 20 S540 40 360 16 S120 2 0 22 Z" fill="#FAF0DC"/></svg>
-    <div class="wrap footer__top">
-      <div class="footer__links">
-        <div>
-          <h3 class="caps">The cafe</h3>
-          <ul>
-            <li><a href="menu.html">Menu</a></li>
-            <li><a href="our-story.html">Our Story</a></li>
-            <li><a href="visit.html">Visit</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="caps">More</h3>
-          <ul>
-            <li><a href="shop.html">Shop</a></li>
-            <li><a href="franchise.html">Franchise</a></li>
-          </ul>
-        </div>
-        <p class="footer__address">6466 N Sheridan Rd, Chicago, IL 60626</p>
-      </div>
-      <div id="notify">
-        <h2 class="notify__title">be first to know when we open</h2>
-        <p class="notify__text">Opening day, the first menu and anything worth hearing about. No spam.</p>
+    <div class="footer__ink">
+      <div class="wrap notify" id="notify">
+        <h2 class="notify__title">Be first to know when we open</h2>
+        <p>Opening day, the first menu and anything worth hearing about. No spam.</p>
         <form class="notify__form" id="notify-form" action="notify.php" method="post">
           <label class="visually-hidden" for="notify-email">Email address</label>
           <input id="notify-email" type="email" name="email" placeholder="Your email address" autocomplete="email" maxlength="254" required>
@@ -104,55 +101,13 @@
         </form>
         <p class="notify__note" id="notify-note" role="status"></p>
       </div>
-    </div>
-
-    <div class="crew">
-      <div class="crew__stage" aria-hidden="true">
-        <div class="crew__track">
-          <div class="crew__line">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-coffee-cup.svg" alt="">
-            <img src="art/svg/character-cheering-with-cup.svg" alt="">
-            <img src="art/svg/character-skateboarding.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-heart.svg" alt="">
-            <img src="art/svg/character-standing-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-star.svg" alt="">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-coffee-cup.svg" alt="">
-            <img src="art/svg/character-cheering-with-cup.svg" alt="">
-            <img src="art/svg/character-skateboarding.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-heart.svg" alt="">
-            <img src="art/svg/character-standing-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-star.svg" alt="">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-          </div>
-          <div class="crew__line">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-coffee-cup.svg" alt="">
-            <img src="art/svg/character-cheering-with-cup.svg" alt="">
-            <img src="art/svg/character-skateboarding.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-heart.svg" alt="">
-            <img src="art/svg/character-standing-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-star.svg" alt="">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-coffee-cup.svg" alt="">
-            <img src="art/svg/character-cheering-with-cup.svg" alt="">
-            <img src="art/svg/character-skateboarding.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-heart.svg" alt="">
-            <img src="art/svg/character-standing-with-cup.svg" alt="">
-            <img class="crew__icon" src="art/svg/icon-star.svg" alt="">
-            <img src="art/svg/character-walking-with-cup.svg" alt="">
-          </div>
-        </div>
+      <div class="wrap footer__cols">
+        <a class="footer__mark" href="./" aria-label="Yellow Cap Cafe home"><img src="art/svg/icon-cap.svg" alt="" width="1081" height="722"></a>
+        <div><h3>Cafe</h3><ul><li><a href="./">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="visit.html">Visit</a></li></ul></div>
+        <div><h3>More</h3><ul><li><a href="shop.html">Shop</a></li><li><a href="our-story.html">Our story</a></li><li><a href="franchise.html">Franchise</a></li></ul></div>
+        <div><h3>Find us</h3><p>6466 N Sheridan Rd<br>Chicago, IL 60626</p></div>
       </div>
-      <div class="wrap">
-        <div class="crew__base">
-          <span>© 2026 Yellow Cap Cafe</span>
-          <span class="script">good coffee, good days</span>
-        </div>
-      </div>
+      <div class="footer__legal wrap"><span>© 2026 Yellow Cap Cafe</span><span class="script">good coffee, good days</span></div>
     </div>
   </footer>
 
@@ -196,6 +151,31 @@
     } catch {
       document.querySelectorAll('[data-reveal]').forEach(b => b.classList.add('is-in'));
     }
+
+    // Rails: arrows move one screenful, the counter follows the scroll position.
+    document.querySelectorAll('.rail').forEach(rail => {
+      const track = rail.querySelector('.rail__track');
+      const count = rail.querySelector('.rail__count');
+      const controls = rail.querySelector('.rail__nav');
+      if (!controls) return;
+      const [prev, next] = controls.querySelectorAll('button');
+      const update = () => {
+        const room = track.scrollWidth - track.clientWidth;
+        const pages = Math.max(1, Math.ceil(track.scrollWidth / track.clientWidth - 0.05));
+        controls.hidden = room < 8;
+        count.textContent = (room < 8 ? 1 : 1 + Math.round(track.scrollLeft / room * (pages - 1))) + '/' + pages;
+        prev.disabled = track.scrollLeft < 4;
+        next.disabled = track.scrollLeft > room - 4;
+      };
+      controls.addEventListener('click', e => {
+        const b = e.target.closest('button');
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (b) track.scrollBy({ left: b.dataset.dir * track.clientWidth * 0.9, behavior: calm ? 'auto' : 'smooth' });
+      });
+      track.addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update);
+      update();
+    });
 
     // Result message for the no-JavaScript path.
     const notified = new URLSearchParams(location.search).get('notified');

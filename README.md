@@ -10,7 +10,7 @@ Static HTML/CSS, no build step, plus one PHP file for the signup form. Pushes to
 
 - `index.html`, `menu.html`, `shop.html`, `our-story.html`, `franchise.html`, `visit.html`:
   pages. Header, footer and signup are identical on every page; change them in all six.
-- `site.css`: the whole design. Brand tokens live in `:root`.
+- `v3.css`: the whole design. Brand tokens live in `:root`. (`site.css` is the previous design, no longer used.)
 - `notify.php`: emails "be first to know" signups to info@yellowcapcafe.com and keeps a
   CSV one level above public_html, so it can never be downloaded. Needs PHP, so it
   works on Hostinger but not on the GitHub Pages copy.
@@ -45,13 +45,13 @@ the shop catalogue, franchise fees and terms (regulated; do not publish numbers 
 client's sign-off), opening hours, the fake 555 phone number, promotional offers, and an
 invented founding story. Verified and kept: the address and the brand artwork.
 
-## Cache busting: read before editing site.css
+## Cache busting: read before editing v3.css
 
-Every page links the stylesheet as `site.css?v=N`. After changing `site.css`, bump `N` in
+Every page links the stylesheet as `v3.css?v=N`. After changing `v3.css`, bump `N` in
 all six HTML files, or returning visitors may get new HTML with an old, cached stylesheet:
 
 ```bash
-sed -i 's/site\.css?v=[0-9]*/site.css?v=NEXT/' *.html
+sed -i 's/v3\.css?v=[0-9]*/v3.css?v=NEXT/' *.html
 ```
 
 ## Needed from the client
