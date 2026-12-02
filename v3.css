@@ -1,6 +1,6 @@
 /* Yellow Cap Cafe: soft, airy layout (third design). Brand colours, fonts and artwork unchanged. */
 :root {
-  --yellow: #F7BD11; --ink: #1D191A; --cream: #FAF4E6;
+  --yellow: #FFDE6B;   /* lighter yellow for large areas (Omar, 2026-12-02); logo and caps keep #F7BD11 */ --ink: #1D191A; --cream: #FAF4E6;
   --page: #FFFDF8; --butter: #FBF3DF; --line: rgba(29, 25, 26, .14); --grey: #6B6862;
   --hand: 'Caveat', cursive; --sans: 'Work Sans', Helvetica, Arial, sans-serif;
   --gutter: clamp(16px, 4vw, 50px); --radius: 6px;
