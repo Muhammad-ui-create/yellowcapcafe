@@ -231,3 +231,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media (min-width: 6350px) { body { zoom: 3.3; } }
 @media (min-width: 7250px) { body { zoom: 3.78; } }
 @media (min-width: 8300px) { body { zoom: 4.32; } }
+
+/* Locations page: the bench sits on the soft panel */
+.split__art img[src*="bench"] { width: min(440px, 86%); }

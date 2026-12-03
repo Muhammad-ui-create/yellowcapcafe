@@ -1,7 +1,7 @@
 # Yellow Cap Cafe
 
-Website for Yellow Cap Cafe — good coffee, good days. Pre-launch: the cafe at
-6466 N Sheridan Rd, Chicago has not opened yet.
+Website for Yellow Cap Cafe — good coffee, good days. Pre-launch: no location has
+opened yet. Do not publish addresses or areas until the client confirms them.
 
 Static HTML/CSS, no build step, plus one PHP file for the signup form. Pushes to
 `main` auto-deploy to yellowcapcafe.com (Hostinger, via its GitHub app).
