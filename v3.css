@@ -234,3 +234,17 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 /* Locations page: the bench sits on the soft panel */
 .split__art img[src*="bench"] { width: min(440px, 86%); }
+
+/* ---------- Homepage hero: faint doodle pattern (like the tote and wax paper) with the full logo ---------- */
+.hero--pattern { position: relative; display: grid; place-items: center; min-height: clamp(520px, calc(100vh - 168px), 720px); background: var(--cream); }
+.hero--pattern::before { content: ''; position: absolute; inset: 0; background: url(art/svg/pattern.svg) center / 520px repeat; opacity: .2; }
+/* A soft clearing behind the logo keeps the text easy to read. */
+.hero--pattern::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 34% 42% at 50% 50%, var(--cream) 55%, rgba(250, 244, 230, 0) 100%); }
+.hero--pattern .hero__copy { position: relative; z-index: 1; padding: 56px var(--gutter); }
+.hero--pattern .hero__title img { width: clamp(280px, 30vw, 460px); }
+@media (max-width: 600px) {
+  .hero--pattern { min-height: 560px; }
+  .hero--pattern::before { background-size: 380px; }
+  .hero--pattern::after { background: radial-gradient(ellipse 62% 40% at 50% 50%, var(--cream) 55%, rgba(250, 244, 230, 0) 100%); }
+  .hero--pattern .hero__title img { width: 270px; }
+}
