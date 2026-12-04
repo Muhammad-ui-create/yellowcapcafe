@@ -258,9 +258,20 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* Logo settles in on load. */
 .hero--pattern .hero__title img { animation: settle 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes settle { from { opacity: 0; transform: translateY(14px) scale(.97); } }
-/* One character strolls along the bottom of the hero. */
-.hero__walker { position: absolute; z-index: 1; bottom: 18px; left: 0; width: 54px; opacity: .85; animation: stroll 38s linear infinite; }
-@keyframes stroll { from { transform: translateX(-80px); } to { transform: translateX(calc(100vw + 80px)); } }
+/* The crew walks across the bottom of the hero together: hopper, walker, skater in front. */
+.hero__crew { position: absolute; z-index: 1; bottom: 18px; left: 0; display: flex; align-items: flex-end; gap: 46px; opacity: .85; animation: stroll 24s linear infinite; }
+@keyframes stroll { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
+.hero__walker { display: block; width: auto; height: 100px; }
+.hero__walker--skate { margin-bottom: -6px; }
+.wk { aspect-ratio: 917 / 1700; overflow: visible; }
+.wk-leg { transform-box: view-box; transform-origin: 300px 1055px; animation: .9s ease-in-out infinite alternate; }
+.wk-back { animation-name: wk-back; } .wk-front { animation-name: wk-front; }
+.wk-body { animation: wk-bob .45s ease-in-out infinite alternate; }
+@keyframes wk-back { from { transform: rotate(0); } to { transform: rotate(-52deg); } }
+@keyframes wk-front { from { transform: rotate(0); } to { transform: rotate(50deg); } }
+@keyframes wk-bob { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+.hero__walker--hop { height: 86px; animation: bounce .42s ease-in-out infinite alternate; }
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-16px); } }
 /* "Tip your cap": the cap sits on the button and tips when hovered. */
 .btn--cap { position: relative; }
 .btn__cap { position: absolute; top: -17px; right: 20px; width: 38px; transform-origin: 30% 100%; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
@@ -269,9 +280,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 .item a:hover .item__art img, .item a:focus-visible .item__art img { animation: wiggle .7s ease; }
 @keyframes wiggle { 25% { transform: rotate(-9deg); } 55% { transform: rotate(7deg); } 80% { transform: rotate(-3deg); } }
 @media (max-width: 700px) {
-  .hero__walker { width: 44px; }
+  .hero__walker { height: 72px; } .hero__walker--hop { height: 62px; } .hero__crew { gap: 26px; bottom: 12px; animation-duration: 13s; }
 }
-@media (prefers-reduced-motion: reduce) { .hero__walker { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero__crew { display: none; } }
 
 /* ---------- Inner page tops: the same faint doodle pattern (preview) ---------- */
 .phero { position: relative; --tile: 520px; }
