@@ -294,3 +294,18 @@ ul { list-style: none; margin: 0; padding: 0; }
   .phero { --tile: 380px; }
   .phero::after { background: radial-gradient(ellipse 70% 34% at 50% 26%, var(--butter) 50%, rgba(251, 243, 223, 0) 100%); }
 }
+
+/* Heart sign beside the signup (Omar, 2026-12-05): a picture, not a button. It does a little hop after a successful signup. */
+.notify { display: flex; align-items: center; justify-content: center; gap: clamp(32px, 5vw, 72px); }
+.notify__heart { flex: none; width: clamp(170px, 16vw, 230px); height: auto; transform: rotate(-4deg); }
+.notify__body { flex: 0 1 520px; text-align: left; }
+.notify__body .notify__form, .notify__body p { margin-left: 0; }
+.notify.is-done .notify__heart { animation: heart-hop .8s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes heart-hop { 0% { transform: rotate(-4deg); } 40% { transform: translateY(-14px) rotate(4deg) scale(1.08); } 100% { transform: rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .notify.is-done .notify__heart { animation: none; } }
+@media (max-width: 760px) {
+  .notify { flex-direction: column; gap: 22px; padding-top: 56px; }
+  .notify__heart { width: 150px; }
+  .notify__body { flex: none; width: 100%; text-align: center; }
+  .notify__body .notify__form, .notify__body p { margin-left: auto; }
+}

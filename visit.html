@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Work+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="v3.css?v=13">
+<link rel="stylesheet" href="v3.css?v=14">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yellow Cap Cafe">
 <meta property="og:title" content="Locations — Yellow Cap Cafe">
@@ -84,6 +84,8 @@
   <footer class="footer">
     <div class="footer__ink">
       <div class="wrap notify" id="notify">
+        <img class="notify__heart" src="art/heart-sign.webp" alt="" width="600" height="564" loading="lazy">
+        <div class="notify__body">
         <h2 class="notify__title">Be first to know when we open</h2>
         <p>Opening day, the first menu and anything worth hearing about. No spam.</p>
         <form class="notify__form" id="notify-form" action="notify.php" method="post">
@@ -97,6 +99,7 @@
           <button class="btn btn--yellow" type="submit">Notify me</button>
         </form>
         <p class="notify__note" id="notify-note" role="status"></p>
+        </div>
       </div>
       <div class="wrap footer__cols">
         <a class="footer__mark" href="./" aria-label="Yellow Cap Cafe home"><img src="art/svg/icon-cap.svg" alt="" width="1081" height="722"></a>
@@ -132,7 +135,7 @@
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         const data = await res.json();
         note.textContent = data.message;
-        if (data.ok) form.reset();
+        if (data.ok) { form.reset(); document.getElementById('notify').classList.add('is-done'); }
       } catch {
         note.textContent = 'Something went wrong. Please try again later.';
       }
