@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Work+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="v3.css?v=14">
+<link rel="stylesheet" href="v3.css?v=15">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yellow Cap Cafe">
 <meta property="og:title" content="Shop — Yellow Cap Cafe">
@@ -91,15 +91,22 @@
         <div class="notify__body">
         <h2 class="notify__title">Be first to know when we open</h2>
         <p>Opening day, the first menu and anything worth hearing about. No spam.</p>
-        <form class="notify__form" id="notify-form" action="notify.php" method="post">
-          <label class="visually-hidden" for="notify-email">Email address</label>
-          <input id="notify-email" type="email" name="email" placeholder="Your email address" autocomplete="email" maxlength="254" required>
-          <!-- Honeypot: hidden from people, bots fill it in and get ignored. -->
-          <div class="visually-hidden" aria-hidden="true">
-            <label for="notify-website">Leave this empty</label>
-            <input id="notify-website" type="text" name="website" tabindex="-1" autocomplete="off">
+        <form class="notify__stack" id="notify-form" action="notify.php" method="post">
+          <input type="hidden" name="page" value="Shop">
+          <label class="visually-hidden" for="notify-name">Your name</label>
+          <input class="notify__field" id="notify-name" type="text" name="name" placeholder="Your name (optional)" autocomplete="name" maxlength="80">
+          <label class="visually-hidden" for="notify-message">Message</label>
+          <textarea class="notify__field" id="notify-message" name="message" rows="3" maxlength="1000" placeholder="Anything you would like to tell us? (optional)"></textarea>
+          <div class="notify__form">  
+            <label class="visually-hidden" for="notify-email">Email address</label>
+            <input id="notify-email" type="email" name="email" placeholder="Your email address" autocomplete="email" maxlength="254" required>
+            <!-- Honeypot: hidden from people, bots fill it in and get ignored. -->
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="notify-website">Leave this empty</label>
+              <input id="notify-website" type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="btn btn--yellow" type="submit">Notify me</button>
           </div>
-          <button class="btn btn--yellow" type="submit">Notify me</button>
         </form>
         <p class="notify__note" id="notify-note" role="status"></p>
         </div>
