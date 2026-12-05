@@ -276,6 +276,18 @@ ul { list-style: none; margin: 0; padding: 0; }
 .btn--cap { position: relative; }
 .btn__cap { position: absolute; top: -17px; right: 20px; width: 38px; transform-origin: 30% 100%; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
 .btn--cap:hover .btn__cap, .btn--cap:focus-visible .btn__cap { transform: translate(4px, -9px) rotate(-22deg); }
+/* Hero heart sign doubles as the Get notified button */
+.heart-cta { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; color: var(--ink, #1D191A); text-decoration: none; }
+.heart-cta img { width: clamp(190px, 17vw, 250px); height: auto; transform-origin: 50% 60%; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); filter: drop-shadow(0 6px 10px rgba(29, 25, 26, .12)); }
+.heart-cta:hover img, .heart-cta:focus-visible img { transform: scale(1.06) rotate(-3deg); }
+.heart-cta__label { font-weight: 600; font-size: 16px; letter-spacing: .02em; border-bottom: 2px solid currentColor; padding-bottom: 1px; }
+.heart-cta:focus-visible { outline: 3px solid var(--ink, #1D191A); outline-offset: 6px; border-radius: 12px; }
+@media (prefers-reduced-motion: no-preference) { .heart-cta img { animation: beat 2.8s ease-in-out 1.6s infinite; } .heart-cta:hover img { animation: none; } }
+@keyframes beat { 0%, 70%, 100% { scale: 1; } 78% { scale: 1.05; } 86% { scale: .98; } 92% { scale: 1.03; } }
+@media (max-width: 700px) { .heart-cta img { width: 190px; } }
+/* keep the walking crew below the heart button */
+.hero--pattern .hero__copy { padding-bottom: 136px; }
+@media (max-width: 700px) { .hero--pattern .hero__copy { padding-bottom: 96px; } }
 /* Cards: the icon gives a little wiggle on hover. */
 .item a:hover .item__art img, .item a:focus-visible .item__art img { animation: wiggle .7s ease; }
 @keyframes wiggle { 25% { transform: rotate(-9deg); } 55% { transform: rotate(7deg); } 80% { transform: rotate(-3deg); } }
