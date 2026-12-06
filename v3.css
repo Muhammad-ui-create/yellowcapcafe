@@ -309,11 +309,11 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 /* Heart sign beside the signup (Omar, 2026-12-05): a picture, not a button. It does a little hop after a successful signup. */
 .notify { display: flex; align-items: center; justify-content: center; gap: clamp(32px, 5vw, 72px); }
-.notify__heart { flex: none; width: clamp(170px, 16vw, 230px); height: auto; transform: rotate(-4deg); }
+.notify__heart { flex: none; width: clamp(170px, 16vw, 230px); height: auto; }
 .notify__body { flex: 0 1 520px; text-align: left; }
 .notify__body .notify__form, .notify__body p { margin-left: 0; }
 .notify.is-done .notify__heart { animation: heart-hop .8s cubic-bezier(.3, 1.6, .5, 1); }
-@keyframes heart-hop { 0% { transform: rotate(-4deg); } 40% { transform: translateY(-14px) rotate(4deg) scale(1.08); } 100% { transform: rotate(-4deg); } }
+@keyframes heart-hop { 0% { transform: none; } 40% { transform: translateY(-14px) rotate(4deg) scale(1.08); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .notify.is-done .notify__heart { animation: none; } }
 @media (max-width: 760px) {
   .notify { flex-direction: column; gap: 22px; padding-top: 56px; }
