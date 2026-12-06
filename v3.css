@@ -284,6 +284,18 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .hero__crew { display: none; } }
 
+/* Intro video: Jeremy walks up, caps up and leans on the logo, then stays on its last frame.
+   The frame is 1820x1024 logo units around the 818x535 logo; its lettering comes out ~3.2% small,
+   so it is scaled up and nudged to sit exactly on the real lettering. Edges fade into the pattern.
+   If the video can't play, the real logo shows instead. */
+.hero__mark { position: relative; display: block; width: fit-content; margin: 0 auto; }
+.hero__intro { position: absolute; left: -63.23%; top: -45.79%; width: 229.62%; max-width: none; height: auto; aspect-ratio: 16 / 9; pointer-events: none; opacity: 0; z-index: -1;
+  -webkit-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 92%); mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 92%); }
+.hero__mark.is-intro .hero__intro { opacity: 1; }
+.hero__mark.is-intro img { animation: none; opacity: 0; transition: opacity .8s ease; }
+.hero__mark.is-intro.is-done img { opacity: 1; }
+.hero__mark.is-intro.is-done .hero__intro { opacity: 0; transition: opacity .8s ease; }
+
 /* ---------- Inner page tops: the same faint doodle pattern (preview) ---------- */
 .phero { position: relative; --tile: 520px; }
 .phero::before { content: ''; position: absolute; inset: calc(var(--tile) * -1) 0 0 calc(var(--tile) * -1); background: url(art/svg/pattern.svg) 0 0 / var(--tile) repeat; opacity: .2; animation: drift 80s linear infinite; }
