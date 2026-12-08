@@ -338,3 +338,7 @@ textarea.notify__field { display: block; min-height: 96px; resize: vertical; lin
 .notify__form input[type="email"] { border-radius: 99px; }
 .notify__body .notify__stack { margin-left: 0; }
 @media (max-width: 760px) { .notify__body .notify__stack { margin-left: auto; } }
+/* Footer social links (Instagram, Facebook) */
+.footer__social { display: flex; gap: 10px; }
+.footer__social a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: var(--cream); border: 1px solid rgba(250, 244, 230, .35); transition: color .2s, border-color .2s, transform .2s; }
+.footer__social a:hover { color: var(--yellow); border-color: var(--yellow); transform: translateY(-2px); }
