@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Yellow Cap App: demo</title>
+<link rel="icon" href="../art/svg/icon-cap.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #FFDE6B; --gold: #F7BD11; --ink: #1D191A; --cream: #FAF4E6; --page: #FFFDF8; --butter: #FBF3DF;
+  --line: rgba(29, 25, 26, .12); --grey: #6B6862; --green: #2E8B57;
+  --hand: 'Caveat', cursive; --sans: 'Work Sans', Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body { font: 400 15px/1.45 var(--sans); color: var(--ink); background: var(--butter); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+img { display: block; max-width: 100%; }
+.script { font-family: var(--hand); font-weight: 700; }
+
+/* ---------- Stage: pitch text + phone (desktop); just the app (phone) ---------- */
+.stage { min-height: 100%; display: flex; align-items: center; justify-content: center; gap: 64px; padding: 32px 24px; }
+.pitch { max-width: 360px; }
+.pitch img { width: 170px; margin-bottom: 18px; }
+.pitch h1 { margin: 0 0 10px; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -.01em; }
+.pitch p { margin: 0 0 14px; color: #3b3637; }
+.pitch ul { margin: 0 0 22px; padding: 0; list-style: none; }
+.pitch li { padding: 7px 0 7px 30px; position: relative; border-bottom: 1px dashed var(--line); }
+.pitch li::before { content: ''; position: absolute; left: 0; top: 10px; width: 18px; height: 14px; background: url(../art/svg/icon-cap.svg) center / contain no-repeat; }
+.switch { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 4px; }
+.switch button { padding: 9px 16px; border-radius: 99px; font-weight: 600; font-size: 14px; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.pitch small { display: block; margin-top: 14px; color: var(--grey); font-size: 12.5px; }
+
+.phone { position: relative; width: 390px; height: 800px; flex: none; border-radius: 54px; background: var(--ink); padding: 12px; box-shadow: 0 40px 80px -30px rgba(29,25,26,.45), 0 0 0 2px #3a3536 inset; }
+.screen { position: relative; height: 100%; border-radius: 43px; overflow: hidden; background: var(--page); display: flex; flex-direction: column; }
+.notch { position: absolute; z-index: 30; top: 10px; left: 50%; transform: translateX(-50%); width: 112px; height: 32px; border-radius: 20px; background: var(--ink); }
+.statusbar { flex: none; height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0; font-size: 14px; font-weight: 600; }
+@media (max-width: 860px) {
+  .stage { padding: 0; display: block; }
+  .pitch { display: none; }
+  .phone { width: 100%; height: 100dvh; border-radius: 0; padding: 0; box-shadow: none; }
+  .screen { border-radius: 0; }
+  .notch, .statusbar { display: none; }
+  .screen { padding-top: env(safe-area-inset-top); }
+  .mobile-switch { display: flex !important; }
+}
+
+/* ---------- App chrome ---------- */
+.view { flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding-bottom: 20px; }
+.view::-webkit-scrollbar { display: none; }
+.tabbar { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); background: #fff; padding: 6px 4px calc(10px + env(safe-area-inset-bottom)); }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--grey); padding: 4px 0; position: relative; }
+.tab svg { width: 24px; height: 24px; }
+.tab[aria-current="page"] { color: var(--ink); }
+.tab[aria-current="page"] svg { fill: var(--yellow); }
+.tab .badge { position: absolute; top: 0; left: calc(50% + 6px); min-width: 18px; height: 18px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 10.5px; display: grid; place-items: center; padding: 0 5px; }
+.demo-flag { margin-left: 8px; vertical-align: 1px; background: var(--ink); color: var(--yellow); font-size: 10px; font-weight: 700; letter-spacing: .12em; padding: 4px 8px; border-radius: 99px; }
+.mobile-switch { display: none; justify-content: center; align-items: center; padding: 10px 0 0; }
+.mobile-switch .switch { transform: scale(.9); }
+
+.pad { padding: 0 20px; }
+.h1 { font-size: 26px; font-weight: 800; margin: 6px 0 2px; letter-spacing: -.01em; }
+.h2 { font-size: 18px; font-weight: 700; margin: 22px 0 10px; }
+.muted { color: var(--grey); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 99px; font-weight: 600; background: var(--ink); color: #fff; transition: transform .15s; }
+.btn:active { transform: scale(.97); }
+.btn--yellow { background: var(--yellow); color: var(--ink); }
+.btn--ghost { background: #fff; color: var(--ink); border: 1.5px solid var(--ink); }
+.btn--block { width: 100%; }
+.chip { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--line); font-weight: 600; font-size: 13.5px; white-space: nowrap; background: #fff; }
+.chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 20px; }
+.note { font-size: 11.5px; color: var(--grey); text-align: center; margin: 16px 20px 0; }
+
+/* Home */
+.applogo { display: block; height: 44px; margin: 0 auto 6px; }
+.hello { padding: 0 20px; }
+.reward-card { position: relative; margin: 14px 20px 0; padding: 20px; border-radius: 24px; background: var(--yellow); overflow: hidden; }
+.reward-card .pts { font-size: 44px; font-weight: 800; line-height: 1; }
+.reward-card .fig { position: absolute; right: -6px; bottom: -8px; height: 150px; }
+.bar { height: 10px; border-radius: 9px; background: rgba(29,25,26,.12); margin: 14px 0 6px; max-width: 210px; }
+.bar i { display: block; height: 100%; border-radius: 9px; background: var(--ink); transition: width .6s; }
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 20px 0; }
+.quick button { text-align: left; padding: 16px; border-radius: 20px; background: #fff; border: 1px solid var(--line); }
+.quick b { display: block; font-size: 16px; }
+.quick span { font-size: 12.5px; color: var(--grey); }
+.promo { margin: 14px 20px 0; padding: 18px; border-radius: 20px; background: var(--ink); color: #fff; display: flex; gap: 14px; align-items: center; }
+.promo img { width: 54px; flex: none; }
+.promo .script { color: var(--yellow); font-size: 26px; line-height: 1; }
+.rail { display: flex; gap: 12px; overflow-x: auto; padding: 0 20px 4px; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.mini { flex: none; width: 140px; text-align: left; }
+.mini .thumb { height: 120px; }
+.mini b { display: block; margin-top: 8px; font-size: 14px; }
+.mini span { font-size: 13px; color: var(--grey); }
+
+/* Menu */
+.sticky { position: sticky; top: 0; z-index: 5; background: var(--page); padding: 6px 0 10px; }
+.cats { display: flex; gap: 8px; overflow-x: auto; padding: 8px 20px 0; scrollbar-width: none; }
+.cats::-webkit-scrollbar { display: none; }
+.item { display: flex; gap: 14px; align-items: center; padding: 12px 20px; width: 100%; text-align: left; }
+.item + .item { border-top: 1px solid var(--line); }
+.item .thumb { width: 84px; height: 84px; flex: none; }
+.item b { display: block; font-size: 15.5px; }
+.item p { margin: 2px 0 6px; font-size: 12.5px; color: var(--grey); }
+.item .price { font-weight: 700; }
+.item .add { margin-left: auto; width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; font-size: 22px; font-weight: 500; }
+.thumb { border-radius: 18px; display: grid; place-items: center; overflow: hidden; }
+.thumb img { width: 58%; height: 58%; object-fit: contain; }
+.t1 { background: var(--yellow); } .t2 { background: var(--cream); } .t3 { background: #F3E3C3; } .t4 { background: #E9EEDD; }
+
+/* Sheet (item options) */
+.sheet-bg { position: absolute; inset: 0; z-index: 40; background: rgba(29,25,26,.4); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.sheet-bg.open { opacity: 1; pointer-events: auto; }
+.sheet { position: absolute; z-index: 41; left: 0; right: 0; bottom: 0; max-height: 88%; overflow-y: auto; background: var(--page); border-radius: 28px 28px 0 0; transform: translateY(105%); transition: transform .32s cubic-bezier(.2,.8,.2,1); padding-bottom: 20px; }
+.sheet.open { transform: none; }
+.sheet .hero-thumb { height: 190px; border-radius: 0; }
+.sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: rgba(29,25,26,.25); margin: 10px auto; }
+.opt-group { margin: 18px 20px 0; }
+.opt-group h4 { margin: 0 0 8px; font-size: 14px; }
+.opt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.qty { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 17px; }
+.qty button { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line); font-size: 20px; background: #fff; }
+.sheet-foot { display: flex; gap: 12px; align-items: center; margin: 22px 20px 0; }
+.sheet-foot .btn { flex: 1; }
+
+/* Bag / checkout */
+.line { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.line .thumb { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+.line small { display: block; color: var(--grey); font-size: 12px; }
+.line .rm { margin-left: auto; color: var(--grey); font-size: 12.5px; text-decoration: underline; }
+.sum { display: flex; justify-content: space-between; padding: 5px 0; }
+.sum.total { font-weight: 800; font-size: 18px; border-top: 1.5px solid var(--ink); margin-top: 6px; padding-top: 12px; }
+.pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pick .chip { justify-content: center; }
+.paybtn { width: 100%; min-height: 54px; border-radius: 14px; background: #000; color: #fff; font-weight: 600; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.secure { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: var(--grey); margin-top: 10px; }
+.empty { text-align: center; padding: 40px 30px; }
+.empty img { height: 190px; margin: 0 auto 10px; }
+
+/* Order status */
+.status { text-align: center; padding: 10px 24px 0; }
+.status .fig { height: 200px; margin: 6px auto 0; }
+.steps { margin: 22px 0 0; text-align: left; }
+.step { display: flex; gap: 14px; align-items: flex-start; padding-bottom: 18px; position: relative; }
+.step::before { content: ''; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: var(--line); }
+.step:last-child::before { display: none; }
+.dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); background: #fff; flex: none; display: grid; place-items: center; font-size: 14px; font-weight: 800; transition: all .3s; }
+.step.done .dot { background: var(--ink); border-color: var(--ink); color: var(--yellow); }
+.step.now .dot { border-color: var(--ink); background: var(--yellow); animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(247,189,17,.3); } }
+.step b { display: block; }
+.step span { font-size: 12.5px; color: var(--grey); }
+.earned { margin-top: 6px; padding: 14px; border-radius: 18px; background: var(--yellow); font-weight: 700; }
+
+/* Rewards */
+.stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 18px; }
+.stamp { aspect-ratio: 1; border-radius: 50%; border: 2px dashed rgba(29,25,26,.25); display: grid; place-items: center; }
+.stamp img { width: 62%; opacity: 0; transform: scale(.4) rotate(-20deg); transition: all .35s cubic-bezier(.3,1.6,.5,1); }
+.stamp.on { border-style: solid; border-color: var(--ink); background: var(--yellow); }
+.stamp.on img { opacity: 1; transform: none; }
+.reward-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+.reward-row + .reward-row { border-top: 1px solid var(--line); }
+.reward-row .cost { margin-left: auto; font-weight: 700; font-size: 13px; }
+.reward-row .btn { min-height: 36px; padding: 0 14px; font-size: 13px; }
+.reward-row .btn[disabled] { background: var(--cream); color: var(--grey); cursor: default; }
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tier { padding: 12px 8px; border-radius: 16px; text-align: center; background: #fff; border: 1px solid var(--line); font-size: 12px; }
+.tier b { display: block; font-size: 14px; }
+.tier.on { background: var(--ink); color: #fff; }
+
+/* Account / forms */
+.field { display: block; margin-top: 12px; }
+.field span { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
+.field input { width: 100%; height: 50px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; }
+.field input:focus { outline: none; border-color: var(--ink); }
+.check { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 13px; }
+.check input { width: 20px; height: 20px; accent-color: var(--ink); flex: none; margin: 1px 0 0; }
+.prof { display: flex; gap: 14px; align-items: center; padding: 18px; }
+.avatar { width: 58px; height: 58px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; font-weight: 800; font-size: 22px; flex: none; }
+.rowlink { display: flex; justify-content: space-between; align-items: center; padding: 15px 18px; width: 100%; text-align: left; }
+.rowlink + .rowlink { border-top: 1px solid var(--line); }
+.toggle { width: 46px; height: 28px; border-radius: 99px; background: var(--line); position: relative; transition: background .2s; flex: none; }
+.toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.toggle[aria-checked="true"] { background: var(--green); }
+.toggle[aria-checked="true"]::after { transform: translateX(18px); }
+
+/* Owner dashboard */
+.owner { background: #F6F3EC; }
+.owner .view { background: #F6F3EC; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kpi { padding: 14px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+.kpi b { display: block; font-size: 24px; font-weight: 800; }
+.kpi span { font-size: 12px; color: var(--grey); }
+.kpi.y { background: var(--yellow); border-color: transparent; }
+.cust { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+.cust + .cust { border-top: 1px solid var(--line); }
+.cust .avatar { width: 38px; height: 38px; font-size: 14px; }
+.cust small { display: block; color: var(--grey); font-size: 12px; }
+.cust .tag { margin-left: auto; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: #E3F1E8; color: var(--green); white-space: nowrap; }
+.cust .tag.off { background: var(--cream); color: var(--grey); }
+.cust.new { animation: flash 1.6s; }
+@keyframes flash { 0%, 40% { background: var(--yellow); } }
+textarea { width: 100%; min-height: 104px; padding: 14px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; resize: none; }
+select { width: 100%; height: 48px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; }
+.count { font-size: 12px; color: var(--grey); text-align: right; margin-top: 4px; }
+.orders .o { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; font-size: 13.5px; }
+.orders .o + .o { border-top: 1px solid var(--line); }
+.pill { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; background: var(--yellow); }
+.pill.done { background: #E3F1E8; color: var(--green); }
+
+/* Notification banner + toast */
+.banner { position: absolute; z-index: 60; top: 10px; left: 10px; right: 10px; display: flex; gap: 10px; padding: 12px 14px; border-radius: 22px; background: rgba(255,255,255,.92); backdrop-filter: blur(16px); box-shadow: 0 12px 30px -10px rgba(0,0,0,.35); transform: translateY(-140%); transition: transform .45s cubic-bezier(.2,.9,.3,1.2); cursor: pointer; }
+.banner.show { transform: none; }
+.banner .ico { width: 38px; height: 38px; border-radius: 10px; flex: none; display: grid; place-items: center; background: var(--green); }
+.banner .ico.y { background: var(--yellow); }
+.banner .ico img { width: 26px; }
+.banner b { font-size: 13px; }
+.banner small { color: var(--grey); font-size: 11.5px; float: right; }
+.banner p { margin: 1px 0 0; font-size: 13px; line-height: 1.35; }
+.toast { position: absolute; z-index: 61; left: 50%; bottom: 96px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 99px; font-size: 13.5px; font-weight: 600; white-space: nowrap; transition: all .3s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.fade { animation: fade .3s ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <section class="pitch" aria-label="About this demo">
+    <img src="../art/svg/logo.svg" alt="Yellow Cap Cafe">
+    <h1>The Yellow Cap app</h1>
+    <p>A clickable demo of what customers would get on their phone, plus Omar's side of it.</p>
+    <ul>
+      <li>Order ahead &amp; pay, straight into Clover</li>
+      <li>Rewards: points on every order, free drinks</li>
+      <li>"Your order is ready" texts</li>
+      <li>Every customer's name, phone, email &amp; birthday saved</li>
+      <li>Send texts to customers from one screen</li>
+    </ul>
+    <div class="switch" role="group" aria-label="View">
+      <button type="button" data-mode="customer" aria-pressed="true">Customer app</button>
+      <button type="button" data-mode="owner" aria-pressed="false">Owner dashboard</button>
+    </div>
+    <small>Demo only. Menu items, prices and numbers are samples; nothing is charged or texted.</small>
+  </section>
+
+  <div class="phone">
+    <div class="screen" id="screen">
+      <div class="notch" aria-hidden="true"></div>
+      <div class="statusbar" aria-hidden="true"><span>9:41<span class="demo-flag">DEMO</span></span><span>●●●● 5G ▮</span></div>
+      <div class="mobile-switch"><div class="switch" role="group" aria-label="View">
+        <button type="button" data-mode="customer" aria-pressed="true">Customer app</button>
+        <button type="button" data-mode="owner" aria-pressed="false">Owner dashboard</button>
+      </div><span class="demo-flag">DEMO</span></div>
+      <main class="view" id="view"></main>
+      <nav class="tabbar" id="tabbar" aria-label="App"></nav>
+      <div class="sheet-bg" id="sheetBg"></div>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Customize item"></div>
+      <div class="banner" id="banner" role="status"></div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const A = '../art/';
+const $ = s => document.querySelector(s);
+const money = n => '$' + n.toFixed(2);
+
+/* Sample menu: placeholders until Omar's real menu is ready */
+const MENU = [
+  { id: 'latte', cat: 'Coffee', name: 'Latte', desc: 'Espresso, steamed milk', price: 5.25, img: 'svg/icon-coffee-cup.svg', t: 't1', drink: true },
+  { id: 'cappuccino', cat: 'Coffee', name: 'Cappuccino', desc: 'Espresso, thick foam', price: 4.75, img: 'svg/icon-coffee-cup.svg', t: 't2', drink: true },
+  { id: 'vanilla', cat: 'Coffee', name: 'Vanilla Latte', desc: 'House vanilla, espresso, milk', price: 5.75, img: 'svg/icon-coffee-cup.svg', t: 't3', drink: true },
+  { id: 'americano', cat: 'Coffee', name: 'Americano', desc: 'Espresso, hot water', price: 3.75, img: 'svg/icon-coffee-cup.svg', t: 't2', drink: true },
+  { id: 'espresso', cat: 'Coffee', name: 'Espresso', desc: 'Double shot', price: 3.25, img: 'svg/icon-coffee-cup.svg', t: 't4', drink: true },
+  { id: 'coldbrew', cat: 'Cold', name: 'Cold Brew', desc: 'Slow-steeped, over ice', price: 4.95, img: 'svg/icon-lightning.svg', t: 't1', drink: true },
+  { id: 'icedlatte', cat: 'Cold', name: 'Iced Latte', desc: 'Espresso, cold milk, ice', price: 5.50, img: 'svg/icon-coffee-cup.svg', t: 't3', drink: true },
+  { id: 'matcha', cat: 'Cold', name: 'Iced Matcha', desc: 'Matcha, milk, ice', price: 5.75, img: 'svg/icon-coffee-cup.svg', t: 't4', drink: true },
+  { id: 'croissant', cat: 'Bakery', name: 'Butter Croissant', desc: 'Baked fresh every morning', price: 3.95, img: 'svg/icon-sparkle.svg', t: 't3' },
+  { id: 'cookie', cat: 'Bakery', name: 'Choc Chip Cookie', desc: 'Big, soft, gooey middle', price: 2.95, img: 'svg/icon-smiley.svg', t: 't1' },
+  { id: 'banana', cat: 'Bakery', name: 'Banana Bread', desc: 'Thick slice, warmed', price: 3.75, img: 'svg/icon-heart.svg', t: 't2' },
+  { id: 'beans', cat: 'Shop', name: 'Coffee Beans', desc: 'Whole bean bag', price: 16.00, img: 'svg/icon-star.svg', t: 't2' },
+  { id: 'cap', cat: 'Shop', name: 'Yellow Cap', desc: 'The cap. Obviously.', price: 28.00, img: 'svg/icon-cap.svg', t: 't1' },
+];
+const CATS = ['Coffee', 'Cold', 'Bakery', 'Shop'];
+const REWARDS = [
+  { name: 'Any pastry', cost: 100, img: 'svg/icon-sparkle.svg' },
+  { name: 'Any drink', cost: 150, img: 'svg/icon-coffee-cup.svg' },
+  { name: 'Drink + pastry', cost: 250, img: 'svg/icon-star.svg' },
+  { name: 'Yellow Cap (merch)', cost: 600, img: 'svg/icon-cap.svg' },
+];
+
+/* Demo state (saved on this device so a refresh keeps it) */
+const SEED = [
+  { name: 'Sara M.', phone: '(555) 201-4410', email: 'sara@example.com', bday: 'Mar 3', visits: 14, pts: 220, sms: true },
+  { name: 'Jay K.', phone: '(555) 318-0092', email: 'jay@example.com', bday: 'Dec 19', visits: 9, pts: 135, sms: true },
+  { name: 'Lina A.', phone: '(555) 442-7731', email: 'lina@example.com', bday: 'Jul 27', visits: 6, pts: 80, sms: false },
+  { name: 'Marcus T.', phone: '(555) 650-1187', email: 'marcus@example.com', bday: 'Dec 8', visits: 22, pts: 410, sms: true },
+  { name: 'Nadia R.', phone: '(555) 777-2045', email: 'nadia@example.com', bday: 'Oct 2', visits: 3, pts: 40, sms: true },
+];
+const fresh = () => ({ mode: 'customer', tab: 'home', cat: 'Coffee', cart: [], pts: 0, user: null, order: null, orders: [], customers: SEED.slice(), newCust: null, pickup: 'ASAP' });
+let S;
+try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem('ycDemo') || '{}')); } catch { S = fresh(); }
+S.order = S.order && S.order.step >= 3 ? S.order : null;
+const save = () => localStorage.setItem('ycDemo', JSON.stringify(S));
+
+const ICONS = {
+  home: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  menu: '<path d="M6 8h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8zM5 8h14M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  rewards: '<path d="m12 3 2.6 5.5 6 .8-4.4 4.1 1.1 6L12 16.5 6.7 19.4l1.1-6L3.4 9.3l6-.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  me: '<circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1-4.4 4.2-6.5 8-6.5s7 2.1 8 6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  dash: '<path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  people: '<circle cx="9" cy="8" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20c.8-3.6 3.3-5.4 6.5-5.4s5.7 1.8 6.5 5.4zM16 5a3.2 3.2 0 0 1 0 6.3M18 14.8c1.9.6 3.1 2.3 3.6 5.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  sms: '<path d="M4 5h16v11H9l-5 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  orders: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">${ICONS[k]}</svg>`;
+
+const cartCount = () => S.cart.reduce((n, l) => n + l.qty, 0);
+const subtotal = () => S.cart.reduce((n, l) => n + l.qty * l.unit, 0);
+const first = () => (S.user ? S.user.name.split(' ')[0] : 'there');
+const initials = n => n.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const thumb = (it, cls = '') => `<div class="thumb ${it.t} ${cls}"><img src="${A + it.img}" alt=""></div>`;
+
+/* ---------- Tab bar ---------- */
+function renderTabs() {
+  const tabs = S.mode === 'owner'
+    ? [['dash', 'Today', 'dash'], ['orders', 'Orders', 'orders'], ['people', 'Customers', 'people'], ['sms', 'Texts', 'sms']]
+    : [['home', 'Home', 'home'], ['menu', 'Order', 'menu'], ['rewards', 'Rewards', 'rewards'], ['me', 'Account', 'me']];
+  $('#tabbar').innerHTML = tabs.map(([id, label, ic]) => `<button class="tab" data-tab="${id}" ${S.tab === id ? 'aria-current="page"' : ''}>${icon(ic)}${label}${id === 'menu' && cartCount() ? `<span class="badge">${cartCount()}</span>` : ''}</button>`).join('');
+}
+
+/* ---------- Customer screens ---------- */
+const V = {};
+V.home = () => {
+  const goal = 150, left = Math.max(goal - (S.pts % goal), 0);
+  const fav = MENU.filter(m => ['latte', 'coldbrew', 'vanilla', 'cookie'].includes(m.id));
+  return `
+  <img class="applogo" src="${A}svg/logo.svg" alt="Yellow Cap Cafe"><div class="hello"><div class="muted" style="font-size:13px">Good morning</div><div class="h1" style="margin:0">Hey ${first()} 👋</div></div>
+  <button class="reward-card" style="display:block;width:calc(100% - 40px);text-align:left" data-go="rewards">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.14em">YOUR POINTS</div>
+    <div class="pts">${S.pts}</div>
+    <div class="bar"><i style="width:${Math.min(100, (S.pts % goal) / goal * 100)}%"></i></div>
+    <div style="font-size:13px;max-width:190px">${S.user ? `${left} more points to a <b>free drink</b>` : '<b>Join free</b> and get 50 points to start'}</div>
+    <img class="fig" src="${A}svg/character-tipping-cap.svg" alt="">
+  </button>
+  <div class="quick">
+    <button data-go="menu"><b>Order ahead</b><span>Skip the line, pick up hot</span></button>
+    <button data-go="${S.orders.length ? 'reorder' : 'menu'}"><b>${S.orders.length ? 'Order again' : 'Start an order'}</b><span>${S.orders.length ? esc(S.orders[0].summary) : 'Ready in about 10 min'}</span></button>
+  </div>
+  <div class="promo"><img src="${A}svg/icon-heart.svg" alt="" style="filter:invert(1)"><div><div class="script">Birthday drink on us</div><div style="font-size:13px;opacity:.85">Add your birthday in Account and we'll text you a free drink.</div></div></div>
+  <div class="pad"><div class="h2">Popular right now</div></div>
+  <div class="rail">${fav.map(m => `<button class="mini" data-item="${m.id}">${thumb(m)}<b>${m.name}</b><span>${money(m.price)}</span></button>`).join('')}</div>
+  <p class="note">Sample menu &amp; prices. Omar's real menu will sync from Clover.</p>`;
+};
+V.menu = () => {
+  if (S.view === 'bag') return V.bag();
+  return `
+  <div class="sticky">
+    <div class="pad" style="display:flex;justify-content:space-between;align-items:center"><div class="h1">Order</div>
+      <button class="chip" data-go="bag" style="gap:6px">${icon('menu').replace('<svg', '<svg style="width:18px;height:18px"')} Bag · ${cartCount()}</button></div>
+    <div class="muted pad" style="font-size:13px">Pickup at Yellow Cap · ready in ~10 min</div>
+    <div class="cats">${CATS.map(c => `<button class="chip" data-cat="${c}" aria-pressed="${S.cat === c}">${c === 'Cold' ? 'Cold drinks' : c}</button>`).join('')}</div>
+  </div>
+  <div class="fade">${MENU.filter(m => m.cat === S.cat).map(m => `
+    <button class="item" data-item="${m.id}">${thumb(m)}<div><b>${m.name}</b><p>${m.desc}</p><span class="price">${money(m.price)}</span></div><span class="add" aria-hidden="true">+</span></button>`).join('')}</div>
+  ${cartCount() ? `<div class="pad" style="position:sticky;bottom:0;padding-top:10px;padding-bottom:4px"><button class="btn btn--block" data-go="bag">View bag · ${money(subtotal())}</button></div>` : ''}
+  <p class="note">Sample menu. Items, photos &amp; prices come from Omar's Clover.</p>`;
+};
+V.bag = () => {
+  if (!S.cart.length) return `<div class="empty fade"><img src="${A}svg/character-walking-with-cup.svg" alt=""><div class="h1">Your bag is empty</div><p class="muted">Grab something good.</p><button class="btn" data-go="menu">See the menu</button></div>`;
+  const sub = subtotal(), tax = sub * 0.08, tot = sub + tax;
+  return `<div class="pad fade">
+    <button class="muted" data-go="menu" style="margin-top:4px">‹ Menu</button>
+    <div class="h1">Your bag</div>
+    ${S.cart.map((l, i) => { const it = MENU.find(m => m.id === l.id); return `<div class="line">${thumb(it)}<div><b>${l.qty} × ${it.name}</b><small>${l.opts || 'Regular'}</small><small>${money(l.unit * l.qty)}</small></div><button class="rm" data-rm="${i}">Remove</button></div>`; }).join('')}
+    <div class="h2">Pickup time</div>
+    <div class="pick">${['ASAP', '+15 min', '+30 min'].map(p => `<button class="chip" data-pick="${p}" aria-pressed="${S.pickup === p}">${p}</button>`).join('')}</div>
+    <div class="h2">Summary</div>
+    <div class="sum"><span>Subtotal</span><span>${money(sub)}</span></div>
+    <div class="sum"><span>Tax (sample)</span><span>${money(tax)}</span></div>
+    <div class="sum total"><span>Total</span><span>${money(tot)}</span></div>
+    <div class="sum" style="color:var(--green);font-weight:600"><span>You'll earn</span><span>+${Math.round(sub * 10)} points</span></div>
+    <div style="margin-top:18px"><button class="paybtn" data-pay>Apple Pay · ${money(tot)}</button>
+    <button class="btn btn--ghost btn--block" style="margin-top:10px" data-pay>Pay with card</button></div>
+    <div class="secure">🔒 Payments go through Clover. Demo: nothing is charged.</div>
+  </div>`;
+};
+V.order = () => {
+  const o = S.order, labels = [['Order received', 'Sent to the Clover station'], ['Making it', 'Your barista is on it'], ['Ready for pickup', 'Grab it at the counter']];
+  return `<div class="status fade">
+    <div class="muted" style="font-size:13px">Order #${o.no}</div>
+    <div class="h1">${o.step >= 2 ? `It's ready, ${first()}!` : 'Thanks! We got it.'}</div>
+    <img class="fig" src="${A}svg/${o.step >= 2 ? 'character-cheering-with-cup' : 'character-standing-with-cup'}.svg" alt="">
+    <div class="steps">${labels.map(([b, s], i) => `<div class="step ${i < o.step || o.step >= 2 && i === 2 ? 'done' : i === o.step ? 'now' : ''}"><div class="dot">${i < o.step || (o.step >= 2 && i === 2) ? '✓' : ''}</div><div><b>${b}</b><span>${s}</span></div></div>`).join('')}</div>
+    <div class="earned">+${o.pts} points earned 🎉</div>
+    ${o.step >= 2 ? `<button class="btn btn--block" style="margin-top:14px" data-done>Done</button>` : `<p class="muted" style="font-size:12.5px">We'll text you when it's ready.</p>`}
+  </div>`;
+};
+V.rewards = () => {
+  const stamps = Math.min(10, Math.floor(S.pts / 15));
+  return `<div class="pad fade">
+    <div class="h1">Rewards</div>
+    <div class="muted" style="font-size:13px">10 points for every $1. Use them on anything below.</div>
+    <div class="card" style="margin-top:14px;background:var(--yellow);border:0">
+      <div style="display:flex;justify-content:space-between;align-items:end;padding:18px 18px 0"><div><div style="font-size:12px;font-weight:700;letter-spacing:.14em">POINTS</div><div style="font-size:40px;font-weight:800;line-height:1">${S.pts}</div></div><div class="script" style="font-size:24px">every cap = 15 pts</div></div>
+      <div class="stamps">${Array.from({ length: 10 }, (_, i) => `<div class="stamp ${i < stamps ? 'on' : ''}"><img src="${A}svg/icon-cap.svg" alt=""></div>`).join('')}</div>
+    </div>
+    <div class="h2">Use your points</div>
+    <div class="card">${REWARDS.map((r, i) => `<div class="reward-row"><div class="thumb t2" style="width:46px;height:46px;border-radius:12px"><img src="${A + r.img}" alt=""></div><div><b style="font-size:14.5px">${r.name}</b><div class="cost" style="margin:0;color:var(--grey)">${r.cost} pts</div></div><button class="btn" style="margin-left:auto" data-redeem="${i}" ${S.pts < r.cost ? 'disabled' : ''}>Redeem</button></div>`).join('')}</div>
+    <div class="h2">Levels</div>
+    <div class="tiers">${[['Regular', '0+ pts'], ['Cap Crew', '500+ pts'], ['Gold Cap', '1500+ pts']].map(([n, s], i) => `<div class="tier ${(i === 0 && S.pts < 500) || (i === 1 && S.pts >= 500 && S.pts < 1500) || (i === 2 && S.pts >= 1500) ? 'on' : ''}"><b>${n}</b>${s}</div>`).join('')}</div>
+    <p class="note">Example rules. Omar sets the real points, rewards &amp; levels.</p>
+  </div>`;
+};
+V.me = () => {
+  if (!S.user) return `<div class="pad fade">
+    <div class="h1">Join Yellow Cap</div>
+    <div class="muted" style="font-size:13px">Free. Get <b>50 points</b> right away and a birthday drink.</div>
+    <form id="join" autocomplete="off">
+      <label class="field"><span>Name</span><input name="name" required placeholder="Your name"></label>
+      <label class="field"><span>Mobile number</span><input name="phone" type="tel" required placeholder="(555) 123-4567"></label>
+      <label class="field"><span>Email</span><input name="email" type="email" placeholder="you@example.com"></label>
+      <label class="field"><span>Birthday (for a free drink)</span><input name="bday" placeholder="MM / DD"></label>
+      <label class="check"><input type="checkbox" name="sms" checked><span>Text me order updates and Yellow Cap deals. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+      <button class="btn btn--block" style="margin-top:18px">Join &amp; get 50 points</button>
+    </form>
+    <p class="note">Demo: what you type stays on this device only. Try it, then open the Owner dashboard.</p>
+  </div>`;
+  const u = S.user;
+  return `<div class="pad fade">
+    <div class="h1">Account</div>
+    <div class="card" style="margin-top:12px"><div class="prof"><div class="avatar">${initials(u.name)}</div><div><b style="font-size:17px">${esc(u.name)}</b><div class="muted" style="font-size:13px">${esc(u.phone)}</div><div class="muted" style="font-size:13px">${S.pts} points</div></div></div></div>
+    <div class="h2">Notifications</div>
+    <div class="card">
+      <div class="rowlink"><span>Text me when my order is ready</span><button class="toggle" role="switch" aria-checked="true" data-tog></button></div>
+      <div class="rowlink"><span>Deals &amp; news by text</span><button class="toggle" role="switch" aria-checked="${u.sms}" data-sms></button></div>
+      <div class="rowlink"><span>Push notifications</span><button class="toggle" role="switch" aria-checked="true" data-tog></button></div>
+    </div>
+    <div class="h2">More</div>
+    <div class="card">
+      <button class="rowlink" data-go="history"><span>Order history</span><span>${S.orders.length} ›</span></button>
+      <button class="rowlink" data-toast="Saved cards live in Clover's secure checkout"><span>Payment methods</span><span>›</span></button>
+      <button class="rowlink" data-toast="Opens Omar's website"><span>Visit yellowcapcafe.com</span><span>›</span></button>
+      <button class="rowlink" data-reset><span style="color:#b3261e">Reset demo</span><span></span></button>
+    </div>
+  </div>`;
+};
+V.history = () => `<div class="pad fade"><button class="muted" data-go="me" style="margin-top:4px">‹ Account</button><div class="h1">Order history</div>
+  ${S.orders.length ? `<div class="card orders" style="margin-top:12px">${S.orders.map(o => `<div class="o"><div><b>#${o.no}</b><div class="muted" style="font-size:12px">${esc(o.summary)}</div></div><b>${money(o.total)}</b></div>`).join('')}</div>` : '<p class="muted">No orders yet.</p>'}</div>`;
+
+/* ---------- Owner screens ---------- */
+V.dash = () => {
+  const demoRev = S.orders.reduce((n, o) => n + o.total, 0);
+  return `<div class="pad fade">
+    <div class="muted" style="font-size:13px;margin-top:4px">Owner dashboard</div><div class="h1">Today at Yellow Cap</div>
+    <div class="kpis" style="margin-top:12px">
+      <div class="kpi y"><b>${38 + S.orders.length}</b><span>App orders</span></div>
+      <div class="kpi"><b>${money(412.5 + demoRev).replace('.00', '')}</b><span>App sales</span></div>
+      <div class="kpi"><b>${S.customers.length}</b><span>Customers saved</span></div>
+      <div class="kpi"><b>${S.customers.filter(c => c.sms).length}</b><span>Can be texted</span></div>
+    </div>
+    <div class="h2">Latest orders</div>
+    <div class="card orders">${ownerOrders().slice(0, 4).map(o => `<div class="o"><div><b>#${o.no} · ${esc(o.who)}</b><div class="muted" style="font-size:12px">${esc(o.summary)}</div></div><span class="pill ${o.done ? 'done' : ''}">${o.done ? 'Picked up' : 'Making'}</span></div>`).join('')}</div>
+    <div class="h2">Quick actions</div>
+    <div class="quick" style="margin:0"><button data-go="sms"><b>Send a text</b><span>To all or a group</span></button><button data-go="people"><b>Customers</b><span>Names, phones, points</span></button></div>
+    <p class="note">Sample numbers. Real figures come from Clover.</p>
+  </div>`;
+};
+function ownerOrders() {
+  const mine = S.orders.map(o => ({ no: o.no, who: S.user ? S.user.name : 'Guest', summary: o.summary, done: true }));
+  return mine.concat([
+    { no: 1041, who: 'Marcus T.', summary: '2 × Cold Brew, Cookie', done: false },
+    { no: 1040, who: 'Sara M.', summary: 'Vanilla Latte', done: true },
+    { no: 1039, who: 'Jay K.', summary: 'Latte, Croissant', done: true },
+  ]);
+}
+V.orders = () => `<div class="pad fade"><div class="h1" style="margin-top:8px">Orders</div><div class="muted" style="font-size:13px">App orders also print on the Clover device.</div>
+  <div class="card orders" style="margin-top:12px">${ownerOrders().map(o => `<div class="o"><div><b>#${o.no} · ${esc(o.who)}</b><div class="muted" style="font-size:12px">${esc(o.summary)}</div></div><span class="pill ${o.done ? 'done' : ''}">${o.done ? 'Picked up' : 'Making'}</span></div>`).join('')}</div></div>`;
+V.people = () => `<div class="pad fade">
+  <div style="display:flex;justify-content:space-between;align-items:center"><div class="h1" style="margin-top:8px">Customers</div><button class="chip" data-csv>Export CSV</button></div>
+  <div class="muted" style="font-size:13px">Everyone who joins in the app. The list is yours to keep.</div>
+  <div class="card" style="margin-top:12px">${S.customers.map((c, i) => `<div class="cust ${S.newCust === i ? 'new' : ''}"><div class="avatar">${initials(c.name)}</div><div><b style="font-size:14px">${esc(c.name)}</b><small>${esc(c.phone)} · 🎂 ${esc(c.bday || '-')}</small><small>${c.visits} visit${c.visits === 1 ? "" : "s"} · ${c.pts} pts</small></div><span class="tag ${c.sms ? '' : 'off'}">${c.sms ? 'Texts on' : 'No texts'}</span></div>`).join('')}</div>
+  <p class="note">Sample customers, plus anyone who joins in this demo.</p></div>`;
+const AUD = [
+  ['all', 'Everyone who allows texts', c => c.sms],
+  ['bday', 'Birthday this month', c => c.sms && /^(dec|12)/i.test(c.bday || '')],
+  ['vip', 'Regulars (10+ visits)', c => c.sms && c.visits >= 10],
+  ['away', 'Not seen in 30 days', c => c.sms && c.visits < 7],
+];
+V.sms = () => {
+  const a = AUD.find(x => x[0] === (S.aud || 'all')), n = S.customers.filter(a[2]).length;
+  return `<div class="pad fade">
+  <div class="h1" style="margin-top:8px">Send a text</div>
+  <div class="muted" style="font-size:13px">Goes to customers who said yes to texts.</div>
+  <label class="field"><span>Who gets it</span><select id="aud">${AUD.map(x => `<option value="${x[0]}" ${x === a ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></label>
+  <label class="field"><span>Message</span><textarea id="msg" maxlength="160">${esc(S.msg || 'Yellow Cap: Cold day, warm latte ☕ Show this text for 2x points today only. Reply STOP to opt out.')}</textarea></label>
+  <div class="count" id="cnt"></div>
+  <div class="opt-row" style="margin-top:8px">${['2x points today', 'Free cookie w/ any drink', 'Happy birthday 🎂'].map(t => `<button class="chip" data-tpl="${t}">${t}</button>`).join('')}</div>
+  <button class="btn btn--block" style="margin-top:18px" data-send>Send to ${n} ${n === 1 ? 'person' : 'people'}</button>
+  <p class="note">Demo: nothing is actually sent. The real app texts through Twilio or Zaytech.</p></div>`;
+};
+
+/* ---------- Render ---------- */
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function render(keepScroll) {
+  const view = $('#view'), top = view.scrollTop;
+  $('#screen').classList.toggle('owner', S.mode === 'owner');
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
+  const key = S.mode === 'customer' && S.order && S.tab === 'menu' && S.view === 'order' ? 'order' : S.view === 'history' && S.tab === 'me' ? 'history' : S.tab;
+  view.innerHTML = V[key]();
+  if (!keepScroll) view.scrollTop = 0; else view.scrollTop = top;
+  renderTabs();
+  if (key === 'sms') smsCount();
+  save();
+}
+function smsCount() { const m = $('#msg'); if (m) $('#cnt').textContent = m.value.length + ' / 160'; }
+
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); }
+function banner(html, yellow) {
+  const el = $('#banner'); el.innerHTML = `<div class="ico ${yellow ? 'y' : ''}">${yellow ? `<img src="${A}svg/icon-cap.svg" alt="">` : '<svg viewBox="0 0 24 24" width="22" fill="#fff"><path d="M4 5h16v11H9l-5 4z"/></svg>'}</div><div style="flex:1">${html}</div>`;
+  el.classList.add('show'); clearTimeout(banner.t); banner.t = setTimeout(() => el.classList.remove('show'), 5000);
+}
+$('#banner').onclick = () => $('#banner').classList.remove('show');
+
+/* Item sheet */
+let draft = null;
+function openItem(id) {
+  const it = MENU.find(m => m.id === id);
+  draft = { id, qty: 1, size: 'Regular', milk: 'Whole', extra: [] };
+  drawSheet(it);
+  $('#sheet').classList.add('open'); $('#sheetBg').classList.add('open');
+}
+function unitPrice(it) { return it.price + (draft.size === 'Large' ? 0.75 : 0) + (['Oat', 'Almond'].includes(draft.milk) ? 0.6 : 0) + draft.extra.length * 0.75; }
+function drawSheet(it) {
+  const grp = (label, key, opts) => `<div class="opt-group"><h4>${label}</h4><div class="opt-row">${opts.map(o => `<button class="chip" data-opt="${key}" data-val="${o}" aria-pressed="${key === 'extra' ? draft.extra.includes(o) : draft[key] === o}">${o}</button>`).join('')}</div></div>`;
+  $('#sheet').innerHTML = `${thumb(it, 'hero-thumb')}<div class="pad"><div class="h1">${it.name}</div><div class="muted">${it.desc} · ${money(it.price)}</div></div>
+    ${it.drink ? grp('Size (Large +$0.75)', 'size', ['Regular', 'Large']) + grp('Milk', 'milk', ['Whole', 'Skim', 'Oat', 'Almond']) + grp('Extras +$0.75', 'extra', ['Extra shot', 'Vanilla', 'Caramel']) : ''}
+    <div class="sheet-foot"><div class="qty"><button data-q="-1" aria-label="Less">−</button>${draft.qty}<button data-q="1" aria-label="More">+</button></div>
+    <button class="btn" data-addcart>Add · ${money(unitPrice(it) * draft.qty)}</button></div>`;
+}
+function closeSheet() { $('#sheet').classList.remove('open'); $('#sheetBg').classList.remove('open'); }
+$('#sheetBg').onclick = closeSheet;
+
+/* Place order -> live status -> "ready" text */
+function placeOrder() {
+  const sub = subtotal(), no = 1042 + S.orders.length, pts = Math.round(sub * 10);
+  const summary = S.cart.map(l => `${l.qty > 1 ? l.qty + ' × ' : ''}${MENU.find(m => m.id === l.id).name}`).join(', ');
+  S.order = { no, pts, step: 0 };
+  S.orders.unshift({ no, summary, total: sub * 1.08, lines: S.cart.slice() });
+  S.pts += pts; S.cart = []; S.view = 'order';
+  if (S.user) { const me = S.customers.find(c => c.phone === S.user.phone); if (me) { me.visits++; me.pts = S.pts; } }
+  render();
+  setTimeout(() => { S.order.step = 1; if (S.view === 'order') render(true); }, 2600);
+  setTimeout(() => {
+    S.order.step = 2; if (S.view === 'order') render(true);
+    banner(`<b>Messages</b><small>now</small><p><b>Yellow Cap:</b> Hey ${esc(first())}, order #${no} is ready for pickup ☕ Enjoy!</p>`);
+  }, 6000);
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const d = t.dataset;
+  if (d.mode) { S.mode = d.mode; S.tab = d.mode === 'owner' ? 'dash' : 'home'; S.view = null; closeSheet(); render(); return; }
+  if (d.tab) { S.tab = d.tab; S.view = d.tab === 'menu' && S.order && S.order.step < 2 ? 'order' : null; S.newCust = null; render(); return; }
+  if (d.go) {
+    if (d.go === 'bag') { S.tab = 'menu'; S.view = 'bag'; }
+    else if (d.go === 'history') { S.tab = 'me'; S.view = 'history'; }
+    else if (d.go === 'reorder') { S.cart = S.orders[0].lines.map(l => ({ ...l })); S.tab = 'menu'; S.view = 'bag'; toast('Added your last order'); }
+    else { S.tab = d.go; S.view = null; }
+    render(); return;
+  }
+  if (d.cat) { S.cat = d.cat; render(true); return; }
+  if (d.item) { openItem(d.item); return; }
+  if (d.opt) {
+    const it = MENU.find(m => m.id === draft.id);
+    if (d.opt === 'extra') draft.extra = draft.extra.includes(d.val) ? draft.extra.filter(x => x !== d.val) : draft.extra.concat(d.val);
+    else draft[d.opt] = d.val;
+    drawSheet(it); return;
+  }
+  if (d.q) { draft.qty = Math.max(1, draft.qty + +d.q); drawSheet(MENU.find(m => m.id === draft.id)); return; }
+  if ('addcart' in d) {
+    const it = MENU.find(m => m.id === draft.id);
+    const opts = it.drink ? [draft.size !== 'Regular' && draft.size, draft.milk !== 'Whole' && draft.milk + ' milk', ...draft.extra].filter(Boolean).join(', ') : '';
+    S.cart.push({ id: draft.id, qty: draft.qty, unit: unitPrice(it), opts });
+    closeSheet(); toast(`Added ${it.name}`); render(true); return;
+  }
+  if (d.rm) { S.cart.splice(+d.rm, 1); render(true); return; }
+  if (d.pick) { S.pickup = d.pick; render(true); return; }
+  if ('pay' in d) { t.disabled = true; t.textContent = 'Processing…'; setTimeout(placeOrder, 900); return; }
+  if ('done' in d) { S.order = null; S.view = null; S.tab = 'home'; render(); return; }
+  if (d.redeem) { const r = REWARDS[+d.redeem]; S.pts -= r.cost; toast(`${r.name} added: show this at the counter`); render(true); return; }
+  if ('tog' in d) { t.setAttribute('aria-checked', t.getAttribute('aria-checked') !== 'true'); return; }
+  if ('sms' in d && S.user) { S.user.sms = !S.user.sms; const me = S.customers.find(c => c.phone === S.user.phone); if (me) me.sms = S.user.sms; render(true); return; }
+  if (d.toast) { toast(d.toast); return; }
+  if ('reset' in d) { localStorage.removeItem('ycDemo'); S = fresh(); render(); toast('Demo reset'); return; }
+  if (d.tpl) {
+    const T = { '2x points today': 'Yellow Cap: Double points on every order today ⚡ Order ahead in the app. Reply STOP to opt out.', 'Free cookie w/ any drink': 'Yellow Cap: Free cookie with any drink today, just show this text 🍪 Reply STOP to opt out.', 'Happy birthday 🎂': 'Yellow Cap: Happy birthday! 🎂 Your free drink is waiting in the app this week. Reply STOP to opt out.' };
+    $('#msg').value = S.msg = T[d.tpl]; smsCount(); return;
+  }
+  if ('send' in d) {
+    const n = S.customers.filter(AUD.find(x => x[0] === (S.aud || 'all'))[2]).length, msg = $('#msg').value;
+    t.disabled = true; t.textContent = 'Sending…';
+    setTimeout(() => { toast(`Sent to ${n} (demo: nothing actually sent)`); render(true);
+      setTimeout(() => banner(`<b>Messages</b><small>now</small><p>${esc(msg)}</p>`), 700); }, 900);
+    return;
+  }
+  if ('csv' in d) {
+    const rows = [['Name', 'Phone', 'Email', 'Birthday', 'Visits', 'Points', 'Texts OK']].concat(S.customers.map(c => [c.name, c.phone, c.email, c.bday, c.visits, c.pts, c.sms ? 'yes' : 'no']));
+    const blob = new Blob([rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'yellow-cap-customers-demo.csv'; a.click(); toast('Customer list exported'); return;
+  }
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'join') return;
+  e.preventDefault();
+  const f = new FormData(e.target), u = { name: f.get('name').trim(), phone: f.get('phone').trim(), email: f.get('email').trim(), bday: f.get('bday').trim(), sms: !!f.get('sms') };
+  S.user = u; S.pts += 50;
+  S.customers.unshift({ ...u, visits: 0, pts: S.pts }); S.newCust = 0;
+  render();
+  banner(`<b>Yellow Cap</b><small>now</small><p>Welcome to the crew, ${esc(u.name.split(' ')[0])}! 50 points are in your account 🧢</p>`, true);
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'msg') { S.msg = e.target.value; smsCount(); save(); }
+});
+document.addEventListener('change', e => { if (e.target.id === 'aud') { S.aud = e.target.value; S.msg = $('#msg').value; render(true); } });
+
+render();
+</script>
+</body>
+</html>
