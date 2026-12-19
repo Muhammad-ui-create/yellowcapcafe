@@ -357,3 +357,4 @@ textarea.notify__field { display: block; min-height: 96px; resize: vertical; lin
 .footer__locs li { margin-bottom: 12px; line-height: 1.45; }
 .footer__locs strong { font-weight: 600; }
 @media (max-width: 760px) { .locs { grid-template-columns: 1fr; } }
+@media (min-width: 1100px) { .locs { grid-template-columns: repeat(3, 1fr); } }
