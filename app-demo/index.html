@@ -335,7 +335,7 @@ const SEED = [
   { name: 'Marcus T.', phone: '(555) 650-1187', email: 'marcus@example.com', bday: 'Dec 8', visits: 22, pts: 410, sms: true },
   { name: 'Nadia R.', phone: '(555) 777-2045', email: 'nadia@example.com', bday: 'Oct 2', visits: 3, pts: 40, sms: true },
 ];
-/* Real locations (confirmed by Omar 2026-12-19). Hours to be confirmed. */
+/* Real locations (confirmed by Omar 2026-12-19). Hours: 6 AM - 11 PM daily. */
 const LOCS = [
   { name: "Hyde Park", note: "1321 E 57th St, Chicago, IL 60637" },
   { name: "Rogers Park", note: "6466 N Sheridan Rd, Chicago, IL 60626" },
@@ -383,11 +383,11 @@ function qrSvg() {
 /* Pickup times for "Schedule" (sample slots; real ones follow the store's hours) */
 function slots() {
   const o = [], t = new Date(), fmt = d => d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  const ok = d => { const m = d.getHours() * 60 + d.getMinutes(); return m >= 420 && m <= 1230; }; /* sample 7am-8:30pm */
+  const ok = d => { const m = d.getHours() * 60 + d.getMinutes(); return m >= 375 && m <= 1350; }; /* 6:15am-10:30pm (open 6am-11pm) */
   t.setSeconds(0, 0); t.setMinutes(t.getMinutes() < 30 ? 30 : 60); t.setMinutes(t.getMinutes() + 60);
   const day = new Date().getDate();
   for (let i = 0; i < 8; i++) { if (ok(t) && t.getDate() === day) o.push("Today " + fmt(t)); t.setMinutes(t.getMinutes() + 30); }
-  const tm = new Date(); tm.setDate(tm.getDate() + 1); tm.setHours(7, 0, 0, 0);
+  const tm = new Date(); tm.setDate(tm.getDate() + 1); tm.setHours(6, 15, 0, 0);
   while (o.length < 6) { o.push("Tomorrow " + fmt(tm)); tm.setMinutes(tm.getMinutes() + 30); }
   return o;
 }
@@ -496,7 +496,7 @@ function scanSheet() {
 function locSheet() {
   openSheet(`<div class="grab"></div><div class="pad"><div class="h1">Choose a location</div><div class="muted" style="font-size:13px">Your order goes to this shop's Clover.</div></div>
     <div class="card" style="margin:14px 20px 0">${LOCS.map((l, i) => `<button class="locrow" data-loc="${i}" aria-pressed="${S.loc === i}" ${l.soon ? 'disabled' : ''}><span class="pin">📍</span><span><b>Yellow Cap · ${l.name}</b><small>${l.note}</small></span><span class="tick">${S.loc === i ? '✓' : ''}</span></button>`).join('')}</div>
-    <p class="note">Opening hours will show here once confirmed.</p>`);
+    <p class="note">All locations open 6 AM – 11 PM, every day.</p>`);
 }
 V.order = () => {
   const o = S.order, labels = [['Order received', 'Sent to the Clover station'], ['Making it', 'Your barista is on it'], ['Ready for pickup', 'Grab it at the counter']];
