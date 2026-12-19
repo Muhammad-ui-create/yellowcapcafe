@@ -335,11 +335,10 @@ const SEED = [
   { name: 'Marcus T.', phone: '(555) 650-1187', email: 'marcus@example.com', bday: 'Dec 8', visits: 22, pts: 410, sms: true },
   { name: 'Nadia R.', phone: '(555) 777-2045', email: 'nadia@example.com', bday: 'Oct 2', visits: 3, pts: 40, sms: true },
 ];
-/* Placeholder locations: real names/addresses only once Omar confirms them */
+/* Real locations (confirmed by Omar 2026-12-19). Hours to be confirmed. */
 const LOCS = [
-  { name: 'Location 1', note: '0.4 mi away' },
-  { name: 'Location 2', note: '2.1 mi away' },
-  { name: 'Location 3', note: 'Coming soon', soon: true },
+  { name: "Downers Grove", note: "1028 Curtiss St, Downers Grove, IL 60515" },
+  { name: "Hyde Park", note: "1321 E 57th St, Chicago, IL 60637" },
 ];
 const fresh = () => ({ mode: 'customer', tab: 'home', cat: 'Coffee', cart: [], pts: 0, user: null, order: null, orders: [], customers: SEED.slice(), newCust: null, pickup: 'ASAP', sched: '', tip: 0, loc: 0, favs: [], giftAmt: 25 });
 let S;
@@ -365,6 +364,7 @@ const first = () => (S.user ? S.user.name.split(' ')[0] : 'there');
 const initials = n => n.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
 const thumb = (it, cls = '') => `<div class="thumb ${it.t} ${cls}"><img src="${A + it.img}" alt=""></div>`;
 const locName = () => 'Yellow Cap · ' + (LOCS[S.loc] || LOCS[0]).name;
+if (S.loc >= LOCS.length) S.loc = 0;
 const pickupLabel = () => S.pickup === 'Schedule' ? (S.sched || 'Scheduled') : S.pickup;
 const QR_ICON = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" stroke="currentColor" stroke-width="1.8"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2zM16 16h2v2h-2z" fill="currentColor"/></svg>';
 const scanBtn = (style = '') => `<button class="scanbtn" data-scan style="${style}">${QR_ICON}<span><b>Scan in store</b><small>Earn points &amp; pay at the counter</small></span><span class="go">›</span></button>`;
@@ -495,7 +495,7 @@ function scanSheet() {
 function locSheet() {
   openSheet(`<div class="grab"></div><div class="pad"><div class="h1">Choose a location</div><div class="muted" style="font-size:13px">Your order goes to this shop's Clover.</div></div>
     <div class="card" style="margin:14px 20px 0">${LOCS.map((l, i) => `<button class="locrow" data-loc="${i}" aria-pressed="${S.loc === i}" ${l.soon ? 'disabled' : ''}><span class="pin">📍</span><span><b>Yellow Cap · ${l.name}</b><small>${l.note}</small></span><span class="tick">${S.loc === i ? '✓' : ''}</span></button>`).join('')}</div>
-    <p class="note">Sample locations. Real addresses &amp; hours go here once confirmed.</p>`);
+    <p class="note">Opening hours will show here once confirmed.</p>`);
 }
 V.order = () => {
   const o = S.order, labels = [['Order received', 'Sent to the Clover station'], ['Making it', 'Your barista is on it'], ['Ready for pickup', 'Grab it at the counter']];

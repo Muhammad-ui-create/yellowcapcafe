@@ -342,3 +342,18 @@ textarea.notify__field { display: block; min-height: 96px; resize: vertical; lin
 .footer__social { display: flex; gap: 10px; }
 .footer__social a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: var(--cream); border: 1px solid rgba(250, 244, 230, .35); transition: color .2s, border-color .2s, transform .2s; }
 .footer__social a:hover { color: var(--yellow); border-color: var(--yellow); transform: translateY(-2px); }
+
+/* Locations (Omar confirmed addresses 2026-12-19) */
+.btn--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn--line:hover { background: var(--yellow); }
+.locs { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(18px, 2.4vw, 32px); margin: clamp(24px, 4vw, 56px) 0; }
+.loc { background: var(--cream); border-radius: 28px; padding: clamp(28px, 4vw, 52px); display: flex; flex-direction: column; }
+.loc .pill { margin: 0 0 14px; }
+.loc__name { margin: 0 0 10px; font-weight: 300; font-size: clamp(30px, 3.2vw, 44px); letter-spacing: -.015em; line-height: 1.15; }
+.loc__addr { font-style: normal; font-size: 18px; line-height: 1.5; margin: 0 0 26px; }
+.loc .facts { margin-bottom: 30px; }
+.loc__btns, .tap__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+.tap__btns { justify-content: center; }
+.footer__locs li { margin-bottom: 12px; line-height: 1.45; }
+.footer__locs strong { font-weight: 600; }
+@media (max-width: 760px) { .locs { grid-template-columns: 1fr; } }
