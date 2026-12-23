@@ -53,7 +53,7 @@ function clean_text(string $s, int $max, bool $multiline): string {
 }
 $name    = clean_text((string)($_POST['name'] ?? ''), 80, false);
 $message = clean_text((string)($_POST['message'] ?? ''), 1000, true);
-$pages   = ['Home', 'Menu', 'Locations', 'Shop', 'Our story', 'Franchise'];
+$pages   = ['Home', 'Menu', 'Locations', 'Shop', 'Our story', 'Franchise', 'Hyde Park', 'Rogers Park', 'Downers Grove'];
 $page    = in_array($_POST['page'] ?? '', $pages, true) ? $_POST['page'] : 'Website';
 
 // Rate limit by hashed IP (the raw IP is never stored).

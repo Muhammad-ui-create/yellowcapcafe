@@ -3,3 +3,14 @@
 <FilesMatch "^(README\.md|\.gitignore)$">
   Require all denied
 </FilesMatch>
+
+ErrorDocument 404 /404.html
+
+# One address per page for search engines: www and /index.html both go to the main one.
+# Only page views are redirected, so a posted signup form is never lost.
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^www\.yellowcapcafe\.com$ [NC]
+RewriteRule ^(.*)$ https://yellowcapcafe.com/$1 [R=301,L]
+RewriteCond %{THE_REQUEST} ^(GET|HEAD)\s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://yellowcapcafe.com/ [R=301,L]
