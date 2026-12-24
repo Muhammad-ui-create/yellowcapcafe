@@ -111,11 +111,25 @@ $body = ($page === 'Franchise' ? "Someone on the Franchise page got in touch.\r\
       . 'Signed up: ' . gmdate('j M Y, H:i') . " UTC\r\n\r\n"
       . 'Message:' . "\r\n" . ($message !== '' ? str_replace("\n", "\r\n", $message) : '(none)') . "\r\n\r\n"
       . "Reply to this email to answer them directly.\r\n";
-$headers = implode("\r\n", [
-    'From: Yellow Cap website <' . FROM_ADDRESS . '>',
-    'Reply-To: ' . $email,
-    'Content-Type: text/plain; charset=UTF-8',
-]);
+$body = chunk_split(base64_encode($body));   // plain ASCII on the wire, so nothing on the way can alter it
+$fields = [
+    'From'                      => 'Yellow Cap website <' . FROM_ADDRESS . '>',
+    'Reply-To'                  => $email,
+    'Date'                      => gmdate('D, d M Y H:i:s') . ' +0000',
+    'Message-ID'                => '<' . bin2hex(random_bytes(16)) . '@yellowcapcafe.com>',
+    'MIME-Version'              => '1.0',
+    'Content-Type'              => 'text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding' => 'base64',
+];
+$headers = implode("\r\n", array_map(fn($n, $v) => "$n: $v", array_keys($fields), $fields));
+
+// Sign the email so Outlook can verify it. If anything goes wrong, still send it unsigned.
+try {
+    require_once __DIR__ . '/mail-sign.php';
+    $signature = site_mail_signature(['To' => TO_ADDRESS, 'Subject' => $subject] + array_diff_key($fields, ['Message-ID' => 1]), $body, $storeDir);
+    if ($signature) $headers = $signature . "\r\n" . $headers;
+} catch (Throwable $e) {
+}
 
 $sent = @mail(TO_ADDRESS, $subject, $body, $headers, '-f' . FROM_ADDRESS);
 
