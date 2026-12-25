@@ -16,4 +16,4 @@ RewriteCond %{THE_REQUEST} ^(GET|HEAD)\s/index\.html[\s?] [NC]
 RewriteRule ^index\.html$ https://yellowcapcafe.com/ [R=301,L]
 
 # The franchise page was taken down (not franchising yet). Old links go to the home page.
-RewriteRule ^franchise(\.html)?$ https://yellowcapcafe.com/ [R=302,L]
+RewriteRule ^franchise(\.html)?$ https://yellowcapcafe.com/ [R=301,L]
