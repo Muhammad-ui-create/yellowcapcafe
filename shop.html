@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Work+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="v3.css?v=26">
+<link rel="stylesheet" href="v3.css?v=27">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Yellow Cap Cafe">
@@ -64,96 +64,119 @@ fbq('track', 'PageView');
   </div>
 
   <main>
-    <section class="shophero">
-      <div class="wrap shophero__inner">
-        <div class="shophero__copy">
-          <p class="eyebrow">Coming soon</p>
-          <h1 class="phero__title">The shop is rolling in</h1>
-          <p class="phero__lede">A first look at what we are making. Pick yours up in store.</p>
-          <a class="btn btn--ink" href="#notify">Get notified</a>
-        </div>
-      </div>
-      <img class="shophero__pic" src="art/shop-skate.webp" alt="Glass bear cup full of iced coffee, wearing a Yellow Cap Cafe cap and riding a skateboard" width="1300" height="1316" fetchpriority="high">
-    </section>
-    <section class="goods" aria-labelledby="goods-title">
+    <picture class="shelf">
+      <source media="(max-width: 760px)" srcset="art/shop-banner-phone.webp" width="1160" height="1140">
+      <img src="art/shop-banner.webp" alt="The Yellow Cap Cafe tumbler and glass bear, tees, hoodie and sweatshirt on a rail, and the cap and beanie" width="3310" height="800" fetchpriority="high">
+    </picture>
+    <section class="wares" aria-labelledby="wares-title">
       <div class="wrap">
-        <h2 class="rail__title" id="goods-title" data-reveal>First on the shelf</h2>
-        <ul class="goods__grid">
-          <li class="good">
-            <div class="good__art"><img src="art/shop-tumbler.webp" alt="White Yellow Cap Cafe tumbler covered in stick-figure drawings" width="476" height="1300"><span class="good__tag">Coming soon</span></div>
-            <h3 class="good__name">The tumbler</h3>
-            <p class="good__text">The whole stick&#8209;figure crew, wrapped around one cup.</p>
-            <a class="btn btn--line" href="#notify" aria-label="Get notified about the tumbler">Get notified</a>
+        <h1 class="wares__title" id="wares-title">The shop</h1>
+        <p class="wares__lede">Coming soon, with pickup in store.</p>
+        <div class="wares__bar">
+          <div class="wares__kinds" role="group" aria-label="Show">
+            <button type="button" data-show="all" aria-pressed="true">All</button>
+            <button type="button" data-show="drinkware" aria-pressed="false">Drinkware</button>
+            <button type="button" data-show="hats" aria-pressed="false">Hats</button>
+            <button type="button" data-show="clothing" aria-pressed="false">Clothing</button>
+          </div>
+          <p class="wares__count" role="status">8 products</p>
+        </div>
+        <ul class="wares__grid">
+          <li class="ware" id="tumbler" data-kind="drinkware" data-text="The whole stick&#8209;figure crew, wrapped around one cup.">
+            <a class="ware__link" href="#tumbler">
+              <span class="ware__art" style="--x:0.6;--y:0.52;--z:2"><img src="art/shop-tumbler.webp" alt="White Yellow Cap Cafe tumbler covered in stick-figure drawings" width="476" height="1300"></span>
+              <span class="ware__name">The tumbler</span>
+              <span class="ware__when">Coming soon</span>
+            </a>
           </li>
-          <li class="good">
-            <div class="good__art good__art--bear"><img src="art/shop-bear.webp" alt="Clear glass bear cup with a yellow Yellow Cap Cafe cap and a yellow straw" width="649" height="1300"><span class="good__tag">Coming soon</span></div>
-            <h3 class="good__name">The glass bear</h3>
-            <p class="good__text">Clear glass, yellow cap, and a straw to match.</p>
-            <a class="btn btn--line" href="#notify" aria-label="Get notified about the glass bear">Get notified</a>
+          <li class="ware" id="glass-bear" data-kind="drinkware" data-text="Clear glass, yellow cap, and a straw to match.">
+            <a class="ware__link" href="#glass-bear">
+              <span class="ware__art" style="--x:0.5;--y:0.32;--z:1.9"><img src="art/shop-bear.webp" alt="Clear glass bear cup with a yellow Yellow Cap Cafe cap and a yellow straw" width="649" height="1300"></span>
+              <span class="ware__name">The glass bear</span>
+              <span class="ware__when">Coming soon</span>
+            </a>
           </li>
-          <li class="good">
-            <div class="good__art good__art--cap"><img src="art/shop-cap.webp" alt="Yellow cap with the Yellow Cap Cafe logo embroidered in black" width="1000" height="970"><span class="good__tag">Coming soon</span></div>
-            <h3 class="good__name">The cap</h3>
-            <p class="good__text">The one we are named after.</p>
-            <a class="btn btn--line" href="#notify" aria-label="Get notified about the cap">Get notified</a>
+          <li class="ware" id="cap" data-kind="hats" data-text="The one we are named after.">
+            <a class="ware__link" href="#cap">
+              <span class="ware__art" style="--x:0.5;--y:0.42;--z:1.9"><img src="art/shop-cap.webp" alt="Yellow cap with the Yellow Cap Cafe logo embroidered in black" width="1000" height="970"></span>
+              <span class="ware__name">The cap</span>
+              <span class="ware__when">Coming soon</span>
+            </a>
           </li>
-          <li class="good">
-            <div class="good__art good__art--beanie"><img src="art/shop-beanie.webp" alt="Yellow knitted beanie with a cream Yellow Cap Cafe label on the cuff" width="717" height="760"><span class="good__tag">Coming soon</span></div>
-            <h3 class="good__name">The beanie</h3>
-            <p class="good__text">The yellow cap, for colder mornings.</p>
-            <a class="btn btn--line" href="#notify" aria-label="Get notified about the beanie">Get notified</a>
+          <li class="ware" id="beanie" data-kind="hats" data-text="The yellow cap, for colder mornings.">
+            <a class="ware__link" href="#beanie">
+              <span class="ware__art" style="--x:0.5;--y:0.78;--z:2.3"><img src="art/shop-beanie.webp" alt="Yellow knitted beanie with a cream Yellow Cap Cafe label on the cuff" width="717" height="760"></span>
+              <span class="ware__name">The beanie</span>
+              <span class="ware__when">Coming soon</span>
+            </a>
           </li>
-          <li class="good">
-            <div class="good__art"><img src="art/shop-sweatshirt.webp" alt="Yellow crewneck sweatshirt with a small stick figure tipping its cap on the chest" width="900" height="950" loading="lazy"><span class="good__tag">Coming soon</span></div>
-            <h3 class="good__name">The sweatshirt</h3>
-            <p class="good__text">A tip of the cap, right over the heart.</p>
-            <a class="btn btn--line" href="#notify" aria-label="Get notified about the sweatshirt">Get notified</a>
+          <li class="ware" id="sweatshirt" data-kind="clothing" data-text="A tip of the cap, right over the heart.">
+            <a class="ware__link" href="#sweatshirt">
+              <span class="ware__art" style="--x:0.65;--y:0.32;--z:2.5"><img src="art/shop-sweatshirt.webp" alt="Yellow crewneck sweatshirt with a small stick figure tipping its cap on the chest" width="900" height="950" loading="lazy"></span>
+              <span class="ware__name">The sweatshirt</span>
+              <span class="ware__when">Coming soon</span>
+            </a>
           </li>
-          <li class="good">
-            <div class="good__art"><img src="art/shop-hoodie.webp" alt="Cream hoodie with a small stick figure on a skateboard on the chest" width="813" height="1000" loading="lazy"><span class="good__tag">Coming soon</span></div>
-            <h3 class="good__name">The hoodie</h3>
-            <p class="good__text">For getting to your coffee a little faster.</p>
-            <a class="btn btn--line" href="#notify" aria-label="Get notified about the hoodie">Get notified</a>
+          <li class="ware" id="hoodie" data-kind="clothing" data-text="For getting to your coffee a little faster.">
+            <a class="ware__link" href="#hoodie">
+              <span class="ware__art" style="--x:0.66;--y:0.38;--z:2.5"><img src="art/shop-hoodie.webp" alt="Cream hoodie with a small stick figure on a skateboard on the chest" width="813" height="1000" loading="lazy"></span>
+              <span class="ware__name">The hoodie</span>
+              <span class="ware__when">Coming soon</span>
+            </a>
           </li>
-          <li class="good">
-            <div class="good__art"><img src="art/shop-tee-blue.webp" alt="Sky blue t-shirt with a small stick figure walking with a coffee on the chest" width="900" height="960" loading="lazy"><span class="good__tag">Coming soon</span></div>
-            <h3 class="good__name">The blue tee</h3>
-            <p class="good__text">Out for a walk, coffee in hand.</p>
-            <a class="btn btn--line" href="#notify" aria-label="Get notified about the blue tee">Get notified</a>
+          <li class="ware" id="blue-tee" data-kind="clothing" data-text="Out for a walk, coffee in hand.">
+            <a class="ware__link" href="#blue-tee">
+              <span class="ware__art" style="--x:0.66;--y:0.32;--z:2.5"><img src="art/shop-tee-blue.webp" alt="Sky blue t-shirt with a small stick figure walking with a coffee on the chest" width="900" height="960" loading="lazy"></span>
+              <span class="ware__name">The blue tee</span>
+              <span class="ware__when">Coming soon</span>
+            </a>
           </li>
-          <li class="good">
-            <div class="good__art"><img src="art/shop-tee-green.webp" alt="Sage green t-shirt with a small stick figure cheering with a coffee on the chest" width="900" height="878" loading="lazy"><span class="good__tag">Coming soon</span></div>
-            <h3 class="good__name">The green tee</h3>
-            <p class="good__text">For people who are happy to see their coffee.</p>
-            <a class="btn btn--line" href="#notify" aria-label="Get notified about the green tee">Get notified</a>
+          <li class="ware" id="green-tee" data-kind="clothing" data-text="For people who are happy to see their coffee.">
+            <a class="ware__link" href="#green-tee">
+              <span class="ware__art" style="--x:0.64;--y:0.33;--z:2.5"><img src="art/shop-tee-green.webp" alt="Sage green t-shirt with a small stick figure cheering with a coffee on the chest" width="900" height="878" loading="lazy"></span>
+              <span class="ware__name">The green tee</span>
+              <span class="ware__when">Coming soon</span>
+            </a>
           </li>
         </ul>
-        <p class="goods__note"><strong>Pickup in store.</strong> Prices and dates to come. The people on our list hear first.</p>
       </div>
     </section>
-    <section class="lineup" aria-labelledby="lineup-title">
+    <section class="looks" aria-labelledby="looks-title">
       <div class="wrap">
-        <h2 class="rail__title" id="lineup-title" data-reveal>The whole lineup</h2>
-        <div class="lineup__grid">
-          <img src="art/shop-set.webp" alt="Tees, hoodie and sweatshirt on a rail above the tumbler, glass bear, cap and beanie" width="1200" height="1500" loading="lazy" data-reveal>
-          <img src="art/shop-group.webp" alt="Yellow Cap Cafe sweatshirt, hoodie, blue tee, tumbler, glass bear, cap and beanie together" width="1080" height="1350" loading="lazy" data-reveal>
+        <h2 class="looks__title" id="looks-title">The whole lineup</h2>
+        <div class="looks__grid">
+          <img src="art/shop-skate-tall.webp" alt="Glass bear cup full of iced coffee, wearing a Yellow Cap Cafe cap and riding a skateboard" width="1080" height="1350" loading="lazy">
+          <img src="art/shop-set.webp" alt="Tees, hoodie and sweatshirt on a rail above the tumbler, glass bear, cap and beanie" width="1200" height="1500" loading="lazy">
+          <img src="art/shop-group.webp" alt="Yellow Cap Cafe sweatshirt, hoodie, blue tee, tumbler, glass bear, cap and beanie together" width="1080" height="1350" loading="lazy">
         </div>
-      </div>
-    </section>
-    <section class="rail" aria-labelledby="rail-more">
-      <div class="wrap">
-        <h2 class="rail__title" id="rail-more" data-reveal>While you wait</h2>
-        <ul class="rail__track rail__track--four" tabindex="0" aria-labelledby="rail-more">
-          <li class="item"><a href="menu.html"><span class="item__art"><img src="art/svg/icon-coffee-cup.svg" alt=""></span><span class="item__name">The menu</span><span class="item__text">Coming soon</span></a></li>
-          <li class="item"><a href="our-story.html"><span class="item__art"><img src="art/svg/icon-smiley.svg" alt=""></span><span class="item__name">Our story</span><span class="item__text">The idea behind the cap</span></a></li>
-          <li class="item"><a href="visit.html"><span class="item__art"><img src="art/svg/icon-heart.svg" alt=""></span><span class="item__name">Locations</span><span class="item__text">Multiple, coming soon</span></a></li>
-          <li class="item"><a href="#notify"><span class="item__art"><img src="art/svg/icon-sparkle.svg" alt=""></span><span class="item__name">Opening day</span><span class="item__text">To be announced</span></a></li>
-        </ul>
-        <div class="rail__nav"><button type="button" data-dir="-1" aria-label="Previous">‹</button><span class="rail__count" aria-hidden="true">1/1</span><button type="button" data-dir="1" aria-label="Next">›</button></div>
       </div>
     </section>
     <div class="page-end"></div>
   </main>
+
+  <dialog class="peek" aria-labelledby="peek-name">
+    <button class="peek__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="peek__main">
+      <div class="peek__pics">
+        <div class="peek__art ware__art"></div>
+        <div class="peek__views" role="group" aria-label="Picture">
+          <button type="button" data-view="whole" aria-pressed="true">Full view</button>
+          <button type="button" data-view="close" aria-pressed="false">Close up</button>
+        </div>
+      </div>
+      <div class="peek__copy">
+        <h2 class="peek__name" id="peek-name" tabindex="-1"></h2>
+        <p class="peek__when">Coming soon</p>
+        <p class="peek__text"></p>
+        <a class="btn btn--ink peek__notify" href="#notify">Get notified</a>
+        <p class="peek__note"><strong>Pickup in store.</strong> Prices and dates to come. The people on our list hear first.</p>
+      </div>
+    </div>
+    <div class="peek__more">
+      <h3>You may also like</h3>
+      <ul class="peek__grid"></ul>
+    </div>
+  </dialog>
 
   <footer class="footer">
     <div class="footer__ink">
@@ -233,30 +256,69 @@ fbq('track', 'PageView');
       document.querySelectorAll('[data-reveal]').forEach(b => b.classList.add('is-in'));
     }
 
-    // Rails: arrows move one screenful, the counter follows the scroll position.
-    document.querySelectorAll('.rail').forEach(rail => {
-      const track = rail.querySelector('.rail__track');
-      const count = rail.querySelector('.rail__count');
-      const controls = rail.querySelector('.rail__nav');
-      if (!controls) return;
-      const [prev, next] = controls.querySelectorAll('button');
-      const update = () => {
-        const room = track.scrollWidth - track.clientWidth;
-        const pages = Math.max(1, Math.ceil(track.scrollWidth / track.clientWidth - 0.05));
-        controls.hidden = room < 8;
-        count.textContent = (room < 8 ? 1 : 1 + Math.round(track.scrollLeft / room * (pages - 1))) + '/' + pages;
-        prev.disabled = track.scrollLeft < 4;
-        next.disabled = track.scrollLeft > room - 4;
-      };
-      controls.addEventListener('click', e => {
-        const b = e.target.closest('button');
-        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (b) track.scrollBy({ left: b.dataset.dir * track.clientWidth * 0.9, behavior: calm ? 'auto' : 'smooth' });
-      });
-      track.addEventListener('scroll', update, { passive: true });
-      addEventListener('resize', update);
-      update();
+    // Shop: show one kind of product at a time.
+    const wares = [...document.querySelectorAll('.ware')];
+    const kinds = document.querySelector('.wares__kinds');
+    kinds.addEventListener('click', e => {
+      const pick = e.target.closest('button');
+      if (!pick) return;
+      kinds.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === pick)));
+      wares.forEach(w => { w.hidden = pick.dataset.show !== 'all' && w.dataset.kind !== pick.dataset.show; });
+      document.querySelector('.wares__count').textContent = wares.filter(w => !w.hidden).length + ' products';
     });
+
+    // Shop: each product opens in a larger view with its own address (shop.html#cap), so it can be shared.
+    const peek = document.querySelector('.peek');
+    const peekArt = peek.querySelector('.peek__art');
+    const setView = view => {
+      peekArt.classList.toggle('is-close', view === 'close');
+      peek.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    };
+    const showWare = ware => {
+      const art = ware.querySelector('.ware__art');
+      peekArt.style.cssText = art.style.cssText;
+      const img = art.querySelector('img').cloneNode();
+      img.removeAttribute('loading');
+      peekArt.replaceChildren(img);
+      setView('whole');
+      peek.querySelector('.peek__name').textContent = ware.querySelector('.ware__name').textContent;
+      peek.querySelector('.peek__text').textContent = ware.dataset.text;
+      const at = wares.indexOf(ware);
+      peek.querySelector('.peek__grid').replaceChildren(...[1, 2, 3, 4].map(step => {
+        const other = wares[(at + step) % wares.length].cloneNode(true);
+        other.removeAttribute('id');
+        other.hidden = false;
+        return other;
+      }));
+      if (!peek.open) peek.showModal();
+      peek.scrollTop = 0;
+      peek.querySelector('.peek__name').focus({ preventScroll: true });
+    };
+    const wareFor = hash => wares.find(w => '#' + w.id === hash);
+    document.addEventListener('click', e => {
+      const link = e.target.closest('.ware__link');
+      if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      history.replaceState(null, '', link.hash);
+      showWare(wareFor(link.hash));
+    });
+    peek.addEventListener('click', e => {
+      const view = e.target.closest('[data-view]');
+      if (view) setView(view.dataset.view);
+      if (e.target === peek || e.target.closest('.peek__close')) peek.close();
+    });
+    peek.addEventListener('close', () => { if (wareFor(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
+    // Asking about one product puts its name in the message box, where it can be changed.
+    let filled = '';
+    peek.querySelector('.peek__notify').addEventListener('click', e => {
+      e.preventDefault();
+      const box = document.getElementById('notify-message');
+      if (!box.value || box.value === filled) box.value = filled = 'Please let me know about ' + peek.querySelector('.peek__name').textContent.toLowerCase() + '.';
+      peek.close();
+      document.getElementById('notify').scrollIntoView();
+      document.getElementById('notify-email').focus({ preventScroll: true });
+    });
+    if (wareFor(location.hash)) showWare(wareFor(location.hash));
 
     // Result message for the no-JavaScript path.
     const notified = new URLSearchParams(location.search).get('notified');
