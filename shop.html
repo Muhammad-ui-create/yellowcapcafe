@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Work+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="v3.css?v=27">
+<link rel="stylesheet" href="v3.css?v=28">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Yellow Cap Cafe">
@@ -98,14 +98,14 @@ fbq('track', 'PageView');
           </li>
           <li class="ware" id="cap" data-kind="hats" data-text="The one we are named after.">
             <a class="ware__link" href="#cap">
-              <span class="ware__art" style="--x:0.5;--y:0.42;--z:1.9"><img src="art/shop-cap.webp" alt="Yellow cap with the Yellow Cap Cafe logo embroidered in black" width="1000" height="970"></span>
+              <span class="ware__art" style="--x:0.5;--y:0.42;--z:1.9;--w:62%"><img src="art/shop-cap.webp" alt="Yellow cap with the Yellow Cap Cafe logo embroidered in black" width="1000" height="970"></span>
               <span class="ware__name">The cap</span>
               <span class="ware__when">Coming soon</span>
             </a>
           </li>
           <li class="ware" id="beanie" data-kind="hats" data-text="The yellow cap, for colder mornings.">
             <a class="ware__link" href="#beanie">
-              <span class="ware__art" style="--x:0.5;--y:0.78;--z:2.3"><img src="art/shop-beanie.webp" alt="Yellow knitted beanie with a cream Yellow Cap Cafe label on the cuff" width="717" height="760"></span>
+              <span class="ware__art" style="--x:0.5;--y:0.78;--z:2.3;--w:62%"><img src="art/shop-beanie.webp" alt="Yellow knitted beanie with a cream Yellow Cap Cafe label on the cuff" width="717" height="760"></span>
               <span class="ware__name">The beanie</span>
               <span class="ware__when">Coming soon</span>
             </a>
@@ -274,11 +274,38 @@ fbq('track', 'PageView');
       peekArt.classList.toggle('is-close', view === 'close');
       peek.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
     };
-    const showWare = ware => {
+    // Opening and closing. On phones the tapped picture grows out of its tile and shrinks back into it.
+    // Only transform and opacity move, so the phone's graphics chip does the work.
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const phone = matchMedia('(max-width: 760px)');
+    const around = ['.peek__views', '.peek__copy', '.peek__more', '.peek__close'].map(s => peek.querySelector(s));
+    let shown = null, moves = [], leaving = false;
+    const move = (el, frames, options) => {
+      const run = el.animate(frames, { easing: 'cubic-bezier(.32, .72, 0, 1)', fill: 'both', ...options });
+      moves.push(run);
+      return run;
+    };
+    const still = () => { moves.forEach(run => run.cancel()); moves = []; };
+    const overTile = tile => {
+      const art = peekArt.getBoundingClientRect();
+      return 'translate(' + (tile.left - art.left) + 'px, ' + (tile.top - art.top) + 'px) scale(' + tile.width / art.width + ')';
+    };
+    const tidy = () => {
+      still();
+      leaving = false;
+      peek.classList.remove('is-leaving');
+      if (shown) shown.classList.remove('is-away');
+    };
+    const showWare = (ware, tapped) => {
       const art = ware.querySelector('.ware__art');
+      const tile = tapped && phone.matches && !calm.matches && tapped.getBoundingClientRect();
+      const wasOpen = peek.open;
+      tidy();
+      shown = art;
       peekArt.style.cssText = art.style.cssText;
       const img = art.querySelector('img').cloneNode();
       img.removeAttribute('loading');
+      img.decoding = 'sync';
       peekArt.replaceChildren(img);
       setView('whole');
       peek.querySelector('.peek__name').textContent = ware.querySelector('.ware__name').textContent;
@@ -293,6 +320,33 @@ fbq('track', 'PageView');
       if (!peek.open) peek.showModal();
       peek.scrollTop = 0;
       peek.querySelector('.peek__name').focus({ preventScroll: true });
+      if (calm.matches) return;
+      if (tile) {
+        art.classList.add('is-away');
+        move(peekArt, [{ transform: overTile(tile) }, { transform: 'none' }], { duration: 460 });
+      } else if (!wasOpen) {
+        move(peek, [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }], { duration: 380 });
+      }
+      if (tile || wasOpen) around.forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 90 + i * 45 }));
+    };
+    const hideWare = async () => {
+      if (!peek.open || leaving) return;
+      if (calm.matches) { peek.close(); return; }
+      // Closed halfway through opening: carry on from where it is.
+      const now = [peekArt, peek, ...around].map(el => { const s = getComputedStyle(el); return { transform: s.transform, opacity: s.opacity }; });
+      still();
+      leaving = true;
+      peek.classList.add('is-leaving');
+      const tile = shown.getBoundingClientRect();
+      const inView = phone.matches && tile.width && tile.bottom > 90 && tile.top < innerHeight;
+      if (inView) shown.classList.add('is-away');
+      const last = inView
+        ? move(peekArt, [{ transform: now[0].transform }, { transform: overTile(tile) }], { duration: 340 })
+        : move(peek, [now[1], { opacity: 0, transform: 'translateY(28px)' }], { duration: 220 });
+      if (inView) around.forEach((el, i) => move(el, [now[i + 2], { opacity: 0, transform: now[i + 2].transform }], { duration: 130 }));
+      // The timer is a safety net, so the view always closes.
+      await Promise.race([last.finished.catch(() => {}), new Promise(done => setTimeout(done, 600))]);
+      if (leaving) { peek.close(); tidy(); }
     };
     const wareFor = hash => wares.find(w => '#' + w.id === hash);
     document.addEventListener('click', e => {
@@ -300,14 +354,15 @@ fbq('track', 'PageView');
       if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       history.replaceState(null, '', link.hash);
-      showWare(wareFor(link.hash));
+      showWare(wareFor(link.hash), link.querySelector('.ware__art'));
     });
     peek.addEventListener('click', e => {
       const view = e.target.closest('[data-view]');
       if (view) setView(view.dataset.view);
-      if (e.target === peek || e.target.closest('.peek__close')) peek.close();
+      if (e.target === peek || e.target.closest('.peek__close')) hideWare();
     });
-    peek.addEventListener('close', () => { if (wareFor(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
+    peek.addEventListener('cancel', e => { e.preventDefault(); hideWare(); });
+    peek.addEventListener('close', () => { if (peek.open) return; tidy(); if (wareFor(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
     // Asking about one product puts its name in the message box, where it can be changed.
     let filled = '';
     peek.querySelector('.peek__notify').addEventListener('click', e => {
